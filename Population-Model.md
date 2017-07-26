@@ -1,0 +1,67 @@
+# PhyDyn: Population Model Specification
+
+Let's consider a two-deme model where S denotes the number of hosts that are susceptible, and I1 and I2 denote early and chronic infection stages, respectively. Upon infection, hosts enter the state I1 of average duration 1/γ1 and transmit infection at a rate β1.Infected hosts in I1 progress to state I2 of average duration 1/γ2 with transmission rate β2. There is no birth or natural mortality. The equations that describe the system are as follows:
+
+![System Equations](https://github.com/igococha/PhyDyn/blob/master/images/formulas.png)
+
+The birth (F) and migration (G), death and natural-birth rate matrices for this model are:
+
+![Matrix Equations](https://github.com/igococha/PhyDyn/blob/master/images/formulas2.png)
+
+The model can be specified as follows:
+
+````xml
+<model spec='PopModelODE' id="twodeme"  popParams="@initialValues" modelParams="@rates" evaluator="compiled">   
+  <definition spec="Definition"> N = S + I1 + I2 </definition>  
+  <matrixeq spec='MatrixEquation' type="birth" origin="I1" destination="I1"> beta1*I1*S/N  </matrixeq>        
+  <matrixeq spec='MatrixEquation' type="birth" origin="I2" destination="I1"> beta2*I2*S/N </matrixeq>
+  <matrixeq spec='MatrixEquation' type="migration" origin="I1" destination="I2"> gamma1*I1</matrixeq> 
+  <matrixeq spec='MatrixEquation' type="death" origin="I1"> gamma1*I1 </matrixeq>
+  <matrixeq spec='MatrixEquation' type="death" origin="I2"> gamma2*I2 </matrixeq>
+  <matrixeq spec='MatrixEquation' type="nondeme" origin="S">  
+    b*S - (beta1*I1+ beta2*I2)*S/N  
+  </matrixeq>   
+ </model>
+````
+The population model ODE syntax allows the user to define and use complex mathematical expressions such as  polynomials and trigonometric functions, as well the use of time variables and mathematical constants. A population model is  instantiated by providing initial values to the population variables (S,I1,I2) and assigning values to the free variables in the ODE expressions (rates beta1, beta2, gamma1, gamma2). 
+​
+````xml
+<rates spec="ModelParameters" id='rates'>       
+ <param spec='ParamValue' names=‘beta1 beta2' values='0.001 0.0001’></param>
+ <param spec='ParamValue' names=‘gamma1‘  values='@migRate'></param>
+ <param spec='ParamValue' names=‘gamma2‘  values=‘0.1111'></param>
+</rates>
+<pop spec='TrajectoryParameters' id=“initialValues"  method="classicrk" integrationSteps="1001" 
+      rTol="0.01" aTol="1.0e-4" order="3" t0="-0.1">
+ <initialValue spec="ParamValue" names='I1'  values='@initI1' />        
+ <initialValue spec="ParamValue" names='I2 S' values=‘1  999.0'/>
+</pop>
+````
+​
+The implementation makes it possible to sample on both population initial values (in this example, I1 via initI1) and  model parameters (gamma1 via migrate).
+
+### Model Syntax
+
+A PhyDyn XML population model (spec='PopModelODE') is made of the following components:
+* Population dynamics: A set of definitions (spec='Definition') and matrix equations (spec='MatrixEquation').
+* A model parameters component (attribute 'modelParams', spec='ModelParameters').
+* A trajectory parameters component (attribute 'trajParams', spec='TrajectoryParameters')
+
+#### Definitions and Matrix equations
+
+PhyDyn deals with deterministic, compartmental models of population dynamics specified by a set of Ordinary Differential Equations (ODEs). In such models, the host population is divided into different compartments or groups depending on the host's state. Our framework classifies the model compartments or groups  into two types: demes (e.g. infected hosts) and non-demes (eg susceptible, recovered), and decomposes the initial set of ODEs (the population dynamics) into the following matrices:
+* An m-by-m matrix F(t)  that specifies the birth rate of new lineages in the population at time t, where m corresponds to the number of deme groups.
+* An m-by-m matrix G(t) that specifies the rates at with migrations or transition between states occur at time t.
+* An time-dependant m-vector of deme death rates.
+
+​
+#### The TrajectoryOut class: checking your model
+​
+It is a good idea to test the syntax and behaviour of a population model before using it in a MCMC run. The TrajectoryOut class saves a full trajectory to a csv file:
+​
+````xml
+         <run spec='TrajectoryOut' model='@twodeme' file="twodeme.csv">   </run>
+````
+
+
+
