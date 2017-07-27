@@ -1,6 +1,6 @@
 # PhyDyn: Population Model Specification
 
-### Model Syntax
+## Model Syntax
 
 
 A PhyDyn XML population model (spec='PopModelODE') is made of the following components:
@@ -8,7 +8,7 @@ A PhyDyn XML population model (spec='PopModelODE') is made of the following comp
 * A model parameters component (attribute 'modelParams', spec='ModelParameters').
 * A trajectory parameters component (attribute 'trajParams', spec='TrajectoryParameters')
 
-#### Definitions and Matrix equations
+### Definitions and Matrix equations
 
 
 PhyDyn deals with deterministic, compartmental models of population dynamics specified by a set of Ordinary Differential Equations (ODEs). In such models, the host population is divided into different compartments or groups depending on the host's state. Our framework classifies the model compartments or groups  into two types: demes (e.g. infected hosts) and non-demes (eg susceptible, recovered), and decomposes the initial set of ODEs (the population dynamics) into the following matrices:
@@ -63,7 +63,7 @@ The implementation makes it possible to sample on both population initial values
 
 
 ​
-#### The TrajectoryOut class: checking your model
+## The TrajectoryOut class: checking your model
 ​
 It is a good idea to test the syntax and behaviour of a population model before using it in a MCMC run. The TrajectoryOut class saves a full trajectory to a csv file:
 ​
