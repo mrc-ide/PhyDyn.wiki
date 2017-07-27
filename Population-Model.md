@@ -76,6 +76,16 @@ Exp ::= '(' Exp ')' | '-' EXP | 'not' Exp
       | FUN1 '(' Exp ')' | FUN2 '(' Exp ')'
       | IDENT | INT | FLOAT | SPECIAL_IDENT
 ````
+where:
+* `AOp` corresponds to the typical arithmetical operators.
+````
+  AOp ::= '*' | '/' | '+' | '-' | '^'
+````
+* `CmpOp' corresponds to arithmetical comparison operators.
+````
+  CmpOp ::= '>' | '>=' | '==' | '!>' | '!>=' 
+````
+Due to XML parsing constraints, the symbols used for lees-than and less-or equal are `!>` and `!>=`, respectively.
 
 ### Model and Trajectory Parameters
 
