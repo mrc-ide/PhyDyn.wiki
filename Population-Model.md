@@ -101,7 +101,7 @@ FUN2 ::= 'min' | 'max' | 'mod'
   * Time variable `t` taking values from `T0` to `T1`
   * Mathematical constants `PI` and `E`.
 
-Boolean values are represented by numbers. Boolean operators (not,and,or) will interpret 0 as FALSE and any non-zero value as TRUE. The `not` operator will return 1 as true.
+Boolean values are represented by numbers. Boolean operators (not,and,or) will interpret 0 as FALSE and any non-zero value as TRUE. The `not` operator will return 1 if TRUE.
 
 
 ### Model and Trajectory Parameters
