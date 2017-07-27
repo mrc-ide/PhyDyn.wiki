@@ -15,8 +15,8 @@ The general structure is:
   ...
   <matrixeq spec='MatrixEquation' ......  </matrixeq>  
   ...
-  <popParams spec="ModelParameters" ... </popParams>
-  <modelParams spec="TrajectoryParameters" </modelParams>
+  <popParams spec="ModelParameters" ...> ... </popParams>
+  <modelParams spec="TrajectoryParameters" ...> ... </modelParams>
  </model>
 ````
 
