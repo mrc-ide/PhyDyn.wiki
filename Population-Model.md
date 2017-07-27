@@ -65,7 +65,17 @@ The model can be specified as follows:
   </matrixeq>   
  </model>
 ````
-The population model ODE syntax allows the user to define and use complex mathematical expressions such as  polynomials and trigonometric functions, as well the use of time variables and mathematical constants. 
+
+### Arithmetical Expressions Syntax
+
+The population model ODE syntax allows the user to define and use complex mathematical expressions such as  polynomials and trigonometric functions, as well the use of time variables and mathematical constants. The syntax of valid mathematical expressions is:
+````
+Exp ::= '(' Exp ')' | '-' EXP | 'not' Exp
+      | 'if' Exp 'then' Exp 'else' Exp
+      | Exp AOp Exp | Exp CmpOp Exp | Exp BOp Exp 
+      | FUN1 '(' Exp ')' | FUN2 '(' Exp ')'
+      | IDENT | INT | FLOAT | SPECIAL_IDENT
+````
 
 ### Model and Trajectory Parameters
 
