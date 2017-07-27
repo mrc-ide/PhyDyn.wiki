@@ -2,11 +2,35 @@
 
 ## Model Syntax
 
-
 A PhyDyn XML population model (spec='PopModelODE') is made of the following components:
 * Population dynamics: A set of definitions (spec='Definition') and matrix equations (spec='MatrixEquation').
 * A model parameters component (attribute 'modelParams', spec='ModelParameters').
 * A trajectory parameters component (attribute 'trajParams', spec='TrajectoryParameters')
+
+The general structure is:
+
+````xml
+<model spec='PopModelODE' id="modelid"  popParams="@initialValues" modelParams="@rates">   
+  <definition spec="Definition"> ..... </definition>  
+  ...
+  <matrixeq spec='MatrixEquation' ......  </matrixeq>  
+  ...
+  <popParams spec="ModelParameters" ... </popParams>
+  <modelParams spec="TrajectoryParameters" </modelParams>
+ </model>
+````
+
+or, using idrefs:
+
+````xml
+<model spec='PopModelODE' id="modelid"  popParams="@initialValues" modelParams="@rates">   
+  <definition spec="Definition"> ..... </definition>  
+  <matrixeq spec='MatrixEquation' ......  </matrixeq>        
+</model>
+<popParams spec="ModelParameters" id='rates'> ... </popParams>   
+<modelParams spec='TrajectoryParameters' id='initialValues'  ... > ... </modelParams>
+````
+
 
 ### Definitions and Matrix equations
 
