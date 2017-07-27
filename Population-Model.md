@@ -86,6 +86,10 @@ where:
   CmpOp ::= '>' | '>=' | '==' | '!>' | '!>=' 
 ````
 Due to XML parsing constraints, the symbols used for less-than and less-or equal are `!>` and `!>=`, respectively.
+* `Bop` corresponds to boolean operators.
+````
+  Bop ::= 'and' | 'or'
+````
 * `FUN1` and `FUN2` correspond to the following unary and binary mathematical functions:
 ````
 FUN1 ::= 'exp' | 'log' | 'sqrt' | 'sin' | 'cos' | 'abs' | 'floor' | 'ceil'
@@ -97,7 +101,7 @@ FUN2 ::= 'min' | 'max' | 'mod'
   * Time variable `t` taking values from `T0` to `T1`
   * Mathematical constants `PI` and `E`.
 
-
+Boolean values are represented by numbers. Boolean operators (not,and,or) will interpret 0 as FALSE and any non-zero value as TRUE. The `not` operator will return 1 as true.
 
 
 ### Model and Trajectory Parameters
