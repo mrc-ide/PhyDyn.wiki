@@ -3,7 +3,9 @@
 ## Model Syntax
 
 A PhyDyn XML population model (spec='PopModelODE') is made of the following components:
-* Population dynamics: A set of definitions (spec='Definition') and matrix equations (spec='MatrixEquation').
+* Population dynamics specification, made of:
+  * A set of definitions (spec='Definition') 
+  * A set of matrix equations (spec='MatrixEquation').
 * A model parameters component (attribute 'modelParams', spec='ModelParameters').
 * A trajectory parameters component (attribute 'trajParams', spec='TrajectoryParameters')
 
