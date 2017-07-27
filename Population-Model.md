@@ -161,7 +161,7 @@ The main goal of the population model specification is to compute a population t
 ````
 where:
 * `t0='DOUBLE_0'`: The starting time of the population trajectory `t0` is set to `DOUBLE_0'
-* `t1='DOUBLE_1'`: the end time of the population trajectory is set to `DOUBLE_1'. t1 can be left unspecified if the model is associate to a STreeLikelihoodODE component; if that's the case the likelihood function will set it to the corresponding tree height (see STreeLikelihoodODE).
+* `t1='DOUBLE_1'`: the end time of the population trajectory is set to `DOUBLE_1'. t1 can be left unspecified if the model is associated to a STreeLikelihoodODE component; if that's the case the likelihood function will set it to the corresponding tree height (see STreeLikelihoodODE).
 * `IDENT` corresponds to deme/non-deme names.
 * `DOUBLE` is the double-number assigned to the corresponding deme/non-deme at time `t0`.
 * The trajectory can be calculated using fixed and adaptive step solvers:
@@ -197,14 +197,15 @@ The implementation makes it possible to sample on both population initial values
 
 
 
-​
 ## The TrajectoryOut class: checking your model
 ​
 It is a good idea to test the syntax and behaviour of a population model before using it in a MCMC run. The TrajectoryOut class saves a full trajectory to a csv file:
 ​
 ````xml
-         <run spec='TrajectoryOut' model='@twodeme' file="twodeme.csv">   </run>
+         <run spec='TrajectoryOut' model='@twodeme' file="trajSIR3.csv">   </run>
 ````
 
+[SIR3](https://github.com/mrc-ide/PhyDyn/tree/master/examples/SIR3) contains the input xml files and generated trajectory output corresponding to our running example:
+The plotted trajectory is:
 
-
+![SIR3 trajectory](https://github.com/mrc-ide/PhyDyn/blob/master/examples/SIR3/trajSIR3.csv.png)
