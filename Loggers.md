@@ -10,7 +10,8 @@ The `TrajectoryLogger` records the population sizes of deme and non-demes along 
 </logger>
 ````
 
-will log every point in the trajectory - since the point frequency is one -  into file `model.traj`. A pointFrequency of 10, for example, would log points 0,9,19,29,..., plus the last-point. The logger produces a tab-separated table where each row corresponds to a time-point.
+will log every point in the trajectory - since the point frequency is one -  into file `model.traj`. A pointFrequency of 10, for example, would log points 0,9,19,29,..., plus the last-point. The logger produces a tab-separated table where each row corresponds to a time-point, which can be plotted by running the [plot_trajectory.R](https://github.com/mrc-ide/PhyDyn/blob/master/R/plot_trajectory.R) script.
+
 
 The `STreeRootLogger` logs the state probabilities at the root of the trees sampled during an MCMC run. It is defined as follows:
 ````
