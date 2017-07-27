@@ -12,7 +12,7 @@ A PhyDyn XML population model (spec='PopModelODE') is made of the following comp
 The general structure is:
 
 ````xml
-<model spec='PopModelODE' id="modelid"  popParams="@initialValues" modelParams="@rates">   
+<model spec='PopModelODE' id="modelid"  popParams="@initialValues" modelParams="@rates" evaluator="compiled">   
   <definition spec="Definition"> ..... </definition>  
   ...
   <matrixeq spec='MatrixEquation' ......  </matrixeq>  
@@ -25,7 +25,7 @@ The general structure is:
 or, using idrefs:
 
 ````xml
-<model spec='PopModelODE' id="modelid"  popParams="@initialValues" modelParams="@rates">   
+<model spec='PopModelODE' id="modelid"  evaluator='compiled'>   
   <definition spec="Definition"> ..... </definition>  
   <matrixeq spec='MatrixEquation' ......  </matrixeq>        
 </model>
@@ -50,7 +50,33 @@ The birth (F) and migration (G), death and natural-birth rate matrices for this 
 
 ![Matrix Equations](https://github.com/mrc-ide/PhyDyn/blob/master/images/formulas2.png)
 
-The model can be specified as follows:
+The F, G and death matrices are specified by `MatrixEquation` entries. There are three types of matrix equation entries:
+* Birth matrix (F) entries:
+````
+<matrixeq spec='MatrixEquation' type="birth" origin="DEME" destination="DEME"> AExp </matrixeq>   
+````
+* Migration matrix (G) entries:
+````
+<matrixeq spec='MatrixEquation' type="migration" origin="DEME" destination="DEME"> AExp </matrixeq> 
+````
+* Death vector entries:
+````
+<matrixeq spec='MatrixEquation' type="death" origin="DEME"> AExp </matrixeq>
+````
+* Non-deme dynamics are specified by:
+````
+<matrixeq spec='MatrixEquation' type="nondeme" origin="NONDEME"> AExp </matrixeq>  
+````
+where DEME and NONDEME correspond to identifiers (`IDENT` defined in syntax below) denoted deme and non-deme population groups, and `AExp` denotes the class of mathematical expressions defined in the next section. 
+
+Matrix and vector entries that are left unspecified are set to zero. Note that deme and non-deme identifiers do not need to be declared separately; their presence in the matrix equations constitutes a declaration. Furthermore, it is possible to introduce intermediate expressions denoted by special variables defined (and declared) by the `Definition` component:
+````
+<definition spec="Definition"> IDENT = AExp </definition>  
+````
+Definitions are always evaluated first, in the order they were declared, followed by the evaluation of the matrix equation entries.
+
+
+The example model can be specified as follows:
 
 ````xml
 <model spec='PopModelODE' id="twodeme"  popParams="@initialValues" modelParams="@rates" evaluator="compiled">   
