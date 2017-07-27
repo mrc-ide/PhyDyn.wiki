@@ -2,11 +2,11 @@
 
 Let's consider a two-deme model where S denotes the number of hosts that are susceptible, and I1 and I2 denote early and chronic infection stages, respectively. Upon infection, hosts enter the state I1 of average duration 1/γ1 and transmit infection at a rate β1.Infected hosts in I1 progress to state I2 of average duration 1/γ2 with transmission rate β2. There is no birth or natural mortality. The equations that describe the system are as follows:
 
-![System Equations](https://github.com/igococha/PhyDyn/blob/master/images/formulas.png)
+![System Equations](https://github.com/mrc-ide/PhyDyn/blob/master/images/formulas.png)
 
 The birth (F) and migration (G), death and natural-birth rate matrices for this model are:
 
-![Matrix Equations](https://github.com/igococha/PhyDyn/blob/master/images/formulas2.png)
+![Matrix Equations](https://github.com/mrc-ide/PhyDyn/blob/master/images/formulas2.png)
 
 The model can be specified as follows:
 
