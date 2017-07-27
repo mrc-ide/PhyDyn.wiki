@@ -49,6 +49,6 @@ The user can choose from a range of ODE solvers:
 
 Fixed methods require a `stepSize` parameter. Adaptive methods use the `order`, `atol` and `rtol` parameters. The defaults are:
 * `method = 'classicrk' stepSize='0.01'`
-* For fixed methods: ` order='3' rTol='0.0001' aTol=`0.00001' `
+* For fixed methods: ` order='3' rTol='0.0001' aTol='0.00001' `
 
 
