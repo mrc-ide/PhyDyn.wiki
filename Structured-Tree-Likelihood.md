@@ -13,6 +13,7 @@ where `@popmodel` is reference to a `PopModelODE` element and '@tree' is a refer
 It is important to take into consideration the following:
 * How do we introduce population structure?
 * How do we time the tree?
+* Equation types and ODE solvers.
 
 #### Population Structure
 
@@ -22,4 +23,10 @@ Population structure is introduced by mapping tip nodes to deme names. This can 
 ````
 will be associated to deme `I`. Deme names must correspond to demes defined in the population model used as input. If the flag `useStateName` is set to False, deme indices are used instead i.e. the order (starting from zero)  in which they appear in the model. The default is `useStateName='True'`.
 
+Deme information can also be introduced by adding a type trait, that is, a separate trait defined for the same taxon set mapping taxa to deme information: deme names or indices, depending on the value of the `useStateName` flag. This is done by including a `typeTrait` parameter.
+
 #### Tree Dating
+
+Date information can be introduced via a Date trait or by extracting time information from the population model (trajectory parameters). The following must be taken into consideration:
+* If the tree has a Date trait then the date (time) information associated with the trait is used.
+* If no Date Trait is found, then
