@@ -11,8 +11,8 @@ The STreeLikelihoodODE class computes the log-likelihood of a genealogy given a 
 where `@popmodel` is reference to a `PopModelODE` element and '@tree' is a reference to a `Tree` element.
 
 It is important to take into consideration the following:
-* How do we introduce population structure?
-* How do we time the tree?
+* How to introduce population structure.
+* How to date the tree.
 * Equation types and ODE solvers.
 
 #### Population Structure
@@ -29,4 +29,26 @@ Deme information can also be introduced by adding a type trait, that is, a separ
 
 Date information can be introduced via a Date trait or by extracting time information from the population model (trajectory parameters). The following must be taken into consideration:
 * If the tree has a Date trait then the date (time) information associated with the trait is used.
-* If no Date Trait is found, then
+* If no Date Trait is found, then PhyDyn looks into the `PopModelODE` element:
+  * If `t1` is defined then the time of the most recent sample (tip) is set to the value of `t0`.
+  * If `t1` is not defined then the time of the most recent sample (tip) is set to the height of the tree.
+
+#### Equations and ODE Solvers
+
+PhyDyn calculates state probabilities and tree log-likelihoods by solving a set of ODEs along tree intervals. The user can choose between two methods (type of sets of equations):
+* `solvePL=true`, which solves a set of m-by-n equations per tree interval, where m is the number of demes and n the number of extant lineages. Each equation reasons about the probability of lineages being in a particular state (deme) at any given time. This method is usually more precise but computationally expensive for large number of demes or lineages. It may  also require, for complex examples (stiff systems), fine-tuning with the solver parameters and methods.
+* `solvePL=false` performs an approximation that reduces the order of the number of equations to `n-by-n`. Accuracy depends of the complexity of the population models.
+
+The user can choose from a range of ODE solvers:
+````
+   method='ODE_SOLVER'
+   ODE_SOLVER :== FIXED | ADAPTIVE
+   FIXED :== 'midpoint' | 'classicrk' | 'gill'
+   ADAPTIVE :== 'adams-bashforth' | 'adams=moulton' | 'higham-hall'
+````
+
+Fixed methods require a `stepSize` parameter. Adaptive methods use the `order`, `atol` and `rtol` parameters. The defaults are:
+* `method = 'classicrk' stepSize='0.01'`
+* For fixed methods: ` order='3' rTol='0.0001' aTol=`0.00001' `
+
+
