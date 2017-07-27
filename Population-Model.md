@@ -66,26 +66,39 @@ The model can be specified as follows:
  </model>
 ````
 
-### Arithmetical Expressions Syntax
+### Mathematical Expressions
 
 The population model ODE syntax allows the user to define and use complex mathematical expressions such as  polynomials and trigonometric functions, as well the use of time variables and mathematical constants. The syntax of valid mathematical expressions is:
 ````
 Exp ::= '(' Exp ')' | '-' EXP | 'not' Exp
       | 'if' Exp 'then' Exp 'else' Exp
       | Exp AOp Exp | Exp CmpOp Exp | Exp BOp Exp 
-      | FUN1 '(' Exp ')' | FUN2 '(' Exp ')'
-      | IDENT | INT | FLOAT | SPECIAL_IDENT
+      | FUN1 '(' Exp ')' | FUN2 '(' Exp ',' Exp ')'
+      | IDENT | INT | FLOAT | SPECIAL_IDENT | SPECIAL_CONST
 ````
 where:
-* `AOp` corresponds to the typical arithmetical operators.
+* `AOp` corresponds to the classical arithmetical operators.
 ````
   AOp ::= '*' | '/' | '+' | '-' | '^'
 ````
-* `CmpOp' corresponds to arithmetical comparison operators.
+* `CmpOp` corresponds to arithmetical comparison operators.
 ````
   CmpOp ::= '>' | '>=' | '==' | '!>' | '!>=' 
 ````
-Due to XML parsing constraints, the symbols used for lees-than and less-or equal are `!>` and `!>=`, respectively.
+Due to XML parsing constraints, the symbols used for less-than and less-or equal are `!>` and `!>=`, respectively.
+* `FUN1` and `FUN2` correspond to the following unary and binary mathematical functions:
+````
+FUN1 ::= 'exp' | 'log' | 'sqrt' | 'sin' | 'cos' | 'abs' | 'floor' | 'ceil'
+FUN2 ::= 'min' | 'max' | 'mod'
+````
+* User-defined identifiers `IDENT` must start with letter, followed by a combination of digits and letters. Only deme/non-deme names and identifiers defined in a `Definition` component can be used.
+* PhyDyn provides a set of special identifiers and constants:
+  * Time constants `T0` and `T1` mapped to the values specified by the trajectory parameters.
+  * Time variable `t` taking values from `T0` to `T1`
+  * Mathematical constants `PI` and `E`.
+
+
+
 
 ### Model and Trajectory Parameters
 
