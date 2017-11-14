@@ -19,7 +19,7 @@ A PhyDyn ODE population model (spec='PopModelODE') is made of the following comp
 The general structure is:
 
 ````xml
-<model spec='PopModelODE' id="modelid"  popParams="@initialValues" modelParams="@rates" evaluator="compiled">   
+<model spec='PopModelODE' id="modelid">   
   <definition spec="Definition"> ..... </definition>  
   ...
   <matrixeq spec='MatrixEquation' ......  </matrixeq>  
@@ -32,7 +32,7 @@ The general structure is:
 or, using idrefs:
 
 ````xml
-<model spec='PopModelODE' id="modelid"  evaluator='compiled'>   
+<model spec='PopModelODE' id="modelid"  popParams="@initialValues" modelParams="@rates">   
   <definition spec="Definition"> ..... </definition>  
   <matrixeq spec='MatrixEquation' ......  </matrixeq>        
 </model>
