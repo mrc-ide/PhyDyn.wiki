@@ -1,6 +1,6 @@
 # PhyDyn: Population Model Specification
 
-## Population Model as ODEs
+## The PopModelODE class
 
 A PhyDyn ODE population model (spec='PopModelODE') is made of the following components:
 * Population dynamics specification, made of:
