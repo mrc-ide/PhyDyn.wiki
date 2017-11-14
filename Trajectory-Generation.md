@@ -1,7 +1,4 @@
-# The TrajectoryOut class: Trajectory generation
-
-
-## The TrajectoryOut class: checking your model
+# The TrajectoryOut class: checking your model
 ​
 It is a good idea to test the syntax and behaviour of a population model before using it in a MCMC run. The TrajectoryOut class saves a full trajectory to a csv file:
 ​
