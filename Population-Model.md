@@ -5,7 +5,7 @@ PhyDyn epidemic models are defined by a series of ordinary differential equation
 The PhyDyn BEAST classes used to specify and check population models are:
 * [PopModelODE](https://github.com/mrc-ide/PhyDyn/wiki/Population-Model#the-popmodelode-class): General class that allows the user to population model as a system of ODEs.
 * [PopModelOut](https://github.com/mrc-ide/PhyDyn/wiki/trajectory-generation): A simple class that executes a population model and generates a csv files with the population trajectory.
-* [PopModelIsland](https://github.com/mrc-ide/PhyDyn/wiki/The-Island-Model): Implements the Island population model.
+* [PopModelIsland](https://github.com/mrc-ide/PhyDyn/wiki/Island-Population-Model): Implements the Island population model.
 
 ## The PopModelODE class
 
