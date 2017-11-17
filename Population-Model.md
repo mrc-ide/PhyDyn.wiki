@@ -55,7 +55,7 @@ Let's consider a two-deme model where S denotes the number of hosts that are sus
 
 The birth (F) and migration (G), death and natural-birth rate matrices for this model are:
 
-![Matrix Equations](https://github.com/mrc-ide/PhyDyn/blob/master/images/formulas2.png)
+![Matrix Equations](https://github.com/mrc-ide/PhyDyn/blob/master/latex/formulas2.png)
 
 The F, G and death matrices are specified by `MatrixEquation` entries. There are three types of matrix equation entries:
 * Birth matrix (F) entries:
