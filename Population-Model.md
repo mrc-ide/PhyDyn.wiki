@@ -61,11 +61,11 @@ The birth (F) and migration (G), death and natural-birth rate matrices for this 
 
 The F, G and death matrices are specified by `MatrixEquation` entries. There are three types of matrix equation entries:
 * Birth matrix (F) entries:
-````
+````xml
 <matrixeq spec='MatrixEquation' type="birth" origin="DEME" destination="DEME"> AExp </matrixeq>   
-````
+````xml
 * Migration matrix (G) entries:
-````
+````xml
 <matrixeq spec='MatrixEquation' type="migration" origin="DEME" destination="DEME"> AExp </matrixeq> 
 ````
 * Death vector entries:
