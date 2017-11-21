@@ -63,23 +63,23 @@ The F, G and death matrices are specified by `MatrixEquation` entries. There are
 * Birth matrix (F) entries:
 ````xml
 <matrixeq spec='MatrixEquation' type="birth" origin="DEME" destination="DEME"> AExp </matrixeq>   
-````xml
+````
 * Migration matrix (G) entries:
 ````xml
 <matrixeq spec='MatrixEquation' type="migration" origin="DEME" destination="DEME"> AExp </matrixeq> 
 ````
 * Death vector entries:
-````
+````xml
 <matrixeq spec='MatrixEquation' type="death" origin="DEME"> AExp </matrixeq>
 ````
 * Non-deme dynamics are specified by:
-````
+````xml
 <matrixeq spec='MatrixEquation' type="nondeme" origin="NONDEME"> AExp </matrixeq>  
 ````
 where DEME and NONDEME correspond to identifiers (`IDENT`) denoting deme and non-deme population groups, and `AExp` corresponds to the class of mathematical expressions defined in the next section. 
 
 Matrix and vector entries that are left unspecified are set to zero. Note that deme and non-deme identifiers do not need to be declared separately; their presence in the matrix equations constitutes a declaration. Furthermore, it is possible to introduce intermediate expressions denoted by special variables defined (and declared) by the `Definition` component:
-````
+````xml
 <definition spec="Definition"> IDENT = AExp </definition>  
 ````
 Definitions are always evaluated first, in the order they were declared, followed by the evaluation of the matrix equation entries.
