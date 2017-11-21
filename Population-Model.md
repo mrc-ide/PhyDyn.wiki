@@ -144,24 +144,24 @@ Boolean values are represented by (double) numbers. Boolean operators (not,and,o
 A population model is instantiated by providing initial values to the population variables (e.g. S,I1,I2) and assigning values to the free variables in the ODE expressions (e.g. rates beta1, beta2, gamma1, gamma2). 
 ​
 The `ModelParameters` component maps identifier names (usually rates) to values:
-````
+````xml
 <rates spec="ModelParameters" id='MPID'>       
  <param spec='ParamValue' names='IDENT ...' values='DOUBLE ...’></param>
  ...
 </rates>
 ````
 It is possible to declare and define multiple parameters in a single entry:
-````
+````xml
 <param spec='ParamValue' names='beta1 beta2' values='0.001 0.0001’></param>
 ````
 However, it's not possible to define multiple parameters if one of the values corresponds to a Beast parameter (an idref):
-````
+````xml
 <param spec='ParamValue' names='gamma1'  values='@migRate'></param>
 ````
 Parameter values will remain constant during the execution of the population model dynamics.
 
 The main goal of the population model specification is to compute a population trajectory (Y values) and its associated F and G matrices (as a function of time). The population trajectory is calculated by solving a set of ODEs given a set of initial conditions. This information os provided by the `TrajectoryParameters` component:
-````
+````xml
 <popParams spec='TrajectoryParameters' id='TPID'  method="ODE_METHOD" 
    t0='DOUBLE_0' t1='DOUBLE_1' ...>
  <initialValue spec="ParamValue" names='IDENT ...'  values='DOUBLE ...' />        
