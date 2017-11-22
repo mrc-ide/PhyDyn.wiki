@@ -13,6 +13,7 @@ A PhyDyn XML island model takes as input:
 Rates are entered row-wise, skipping the diagonal since <i>M<sub>ll</sub>=0</i>.
 * <code>t0</code>: Trajectory start time.
 * <code>t1</code> (optional): Trajectory end time. t1 must be specified if the population model is not associated with a tree (in which case t1 takes the value of the date of the tip furthest from the root).
+If the migration matrix is symmetric, we need only enter the values of the upper triangle.
 
 ````xml
 <model spec='PopModelIsland' id='<ID>' demes="<ID>+"
