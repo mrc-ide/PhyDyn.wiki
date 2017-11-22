@@ -9,7 +9,10 @@ The value of <i>x<sub>F</sub></i> does not affect the value of the structured tr
 A PhyDyn XML island model takes as input:
 * <code>demes</code>: Deme names.
 * <code>Ne</code>: Effective population sizes.
-* <code>migRates</code>: Migration rates matrix, as taken by the coalescent process. Note that this corresponds to the matrix M in the formula above (backward rates), as opposed to G, which correspond to the forward migration rates of the population process.
+* <code>migRates</code>: A vector denoting the migration rates matrix (from the point of view of the coalescent process). Note that this rates correspond to values in the matrix M in the formula above (backward rates), as opposed to G, which correspond to the forward migration rates of the population process. <br>
+Rates are entered row-wise, skipping the diagonal since <i>M<sub>ll</sub>=0</i>.
+* <code>t0</code>: Trajectory start time.
+* <code>t1</code> (optional): Trajectory end time. t1 must be specified if the population model is not associated with a tree (in which case t1 takes the value of the date of the tip furthest from the root).
 
 ````xml
 <model spec='PopModelIsland' id='<ID>' demes="<ID>+"
