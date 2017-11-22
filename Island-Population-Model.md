@@ -6,6 +6,9 @@ The island population model is characterised by constant population sizes, and c
 
 The value of <i>x<sub>F</sub></i> does not affect the value of the structured tree likelihood.
 
+A PhyDyn XML island model takes as input:
+* <code>demes</code>: Deme names
+
 ````xml
 <model spec='PopModelIsland' id='<ID>' demes="<ID>+"
    Ne = "<DOUBLE>+" migRates="<DOUBLE>+" xF="100"
