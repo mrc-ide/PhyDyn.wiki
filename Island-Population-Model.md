@@ -19,8 +19,17 @@ If the migration matrix is symmetric, we only need to enter the values of the up
 The following XML code extract defines an island population model with demes I0 and I1, effective population sizes 0.5 and 0.25, and backward migration rates M_I0_I1 = 0.001 and M_I1_I0 = 0.01 :
 
 ````xml
-<model spec='PopModelIsland' id='<ID>' demes="<ID>+"
+<model spec='PopModelIsland' id='islandtwodeme' demes="I0 I1"
    Ne = "0.5 0.25" migRates="0.001 0.01"
    t0="-1" t1="42.8" >
 </model>
 ````
+
+A three-deme model with symmetric rates M_I0_I1 = M_I1_I0 = 0.01, M_I0_I2 = M_I2_I0 = 0.02 and M_I1_I2 = M_I2_I1 = 0.03 would be defined as follows:
+````xml
+<model spec='PopModelIsland' id='islandthreedeme' demes="I0 I1 I2"
+   Ne = "0.5 0.25" migRates="0.01 0.02 0.03"
+   t0="-1" t1="42.8" >
+</model>
+````
+
