@@ -9,8 +9,6 @@ The value of <i>x<sub>F</sub></i> does not affect the value of the structured tr
 ````xml
 <model spec='PopModelIsland' id='<ID>' demes="<ID>+"
    Ne = "<DOUBLE>+" migRates="<DOUBLE>+" xF="100"
-   t0="<DOUBLE>" t1="<DOUBLE>"
->
-	<!--  t1="42.8"  -->
+   t0="<DOUBLE>" t1="<DOUBLE>" >
 </model>
 ````
