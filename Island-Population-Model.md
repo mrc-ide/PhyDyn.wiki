@@ -1,6 +1,6 @@
 # The Island Population Model
 
-PhyDyn provides a ready-made class for defining island population models. The benefits of using this class, instead of using the general PopModelODE class, are succinctness and performance: no ODEs need to be defined and solved. Furthermore, the resultant time series is made of two points (start and end) and a single FGY object, thus taking advantage of the assumtion of contant population and rates.
+PhyDyn provides a ready-made class for defining island population models. The benefits of using this class, instead of using PopModelODE, are succinctness and performance: no ODEs need to be defined and solved. Furthermore, the resultant time series is made of two points (start and end) and a single FGY object, thus taking advantage of the assumtion of contant population and rates.
 
 The island population model is characterised by constant population sizes, and constant birth and migration rates. The island model takes as input the effective population sizes (Ne) of each deme and the rates of migration with demes. The birth (F) and migration (G) rates array components are defined by the following formulas.
 
