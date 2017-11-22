@@ -14,7 +14,7 @@ Rates are entered row-wise, skipping the diagonal since <i>M<sub>ll</sub>=0</i>.
 * <code>t0</code>: Trajectory start time.
 * <code>t1</code> (optional): Trajectory end time. t1 must be specified if the population model is not associated with a tree (in which case t1 takes the value of the date of the tip furthest from the root).
 If the migration matrix is symmetric, we only need to enter the values of the upper triangle of the matrix.
-* <code>x<sub>F</sub></code> (optional, default=1000):  <i>x<sub>F</sub></i> is defined as the relation between the real and effective population size of the matrix. In most cases it's safe to work with the default (1000) since the value of the value of <i>Y<sub>F</sub></i> does not affect the value of the structured coalescent likelihood. 
+* <code>x<sub>F</sub></code> (optional, default=1000):  the factor <i>x<sub>F</sub></i> is defined as the relation between the real and effective deme population sizes. In most cases it's safe to work with the default (1000) since the value of the value of <i>Y<sub>F</sub></i> does not affect the value of the structured coalescent likelihood. 
 
 The following XML code extract defines an island population model with demes I0 and I1, effective population sizes 0.5 and 0.25, and backward migration rates M_I0_I1 = 0.001 and M_I1_I0 = 0.01 :
 
