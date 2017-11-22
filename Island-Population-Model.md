@@ -4,7 +4,7 @@ The island population model is characterised by constant population sizes, and c
 
 ![Island Model Equations](https://github.com/mrc-ide/PhyDyn/blob/master/latex/islandFormulas.png)
 
-The value of x<sub>F</sub> does not affect the value of the structured tree likelihood.
+The value of <i>x<sub>F</sub></i> does not affect the value of the structured tree likelihood.
 
 ````xml
 <model spec='PopModelIsland' id='<ID>' demes="<ID>+"
