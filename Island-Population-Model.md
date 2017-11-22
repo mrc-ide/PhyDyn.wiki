@@ -7,7 +7,9 @@ The island population model is characterised by constant population sizes, and c
 The value of <i>x<sub>F</sub></i> does not affect the value of the structured tree likelihood.
 
 A PhyDyn XML island model takes as input:
-* <code>demes</code>: Deme names
+* <code>demes</code>: Deme names.
+* <code>Ne</code>: Effective population sizes.
+* <code>migRates</code>: Migration rates matrix, as taken by the coalescent process. Note that this corresponds to the matrix M in the formula above (backward rates), as opposed to G, which correspond to the forward migration rates of the population process.
 
 ````xml
 <model spec='PopModelIsland' id='<ID>' demes="<ID>+"
