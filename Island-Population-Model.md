@@ -8,7 +8,7 @@ The benefits of using this class, instead of using PopModelODE, are succinctness
 
 An m-island population model is defined by an m-vector of effective  population sizes (Ne) and a m-by-m matrix of migration rates (M). The birth (F) and migration (G) rates used by our framework are defined by the following formulas:
 
-![Island Model Equations](https://github.com/mrc-ide/PhyDyn/blob/master/latex/islandFormulas.png)
+![Island Model Equations](https://github.com/mrc-ide/PhyDyn/blob/master/images/islandFormulas.png)
 
 The value of <i>x<sub>F</sub></i> does not affect the value of the structured tree likelihood.
 
