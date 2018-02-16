@@ -9,7 +9,7 @@ The STreeLikelihoodODE class computes the log-likelihood of a genealogy given a 
 </distribution>
 ````
 where `@popmodel` is reference to a `PopModelODE` element and '@tree' is a reference to a `Tree` element.
-[[2](https://github.com/mrc-ide/PhyDyn/#wiki-volzsiveroni)]
+[[2](https://github.com/mrc-ide/PhyDyn/wiki/#wiki-volzsiveroni)]
 
 It is important to take into consideration the following:
 * How to introduce population structure.
