@@ -31,7 +31,7 @@ Deme information can also be introduced by adding a type trait, that is, a separ
 Date information can be introduced via a Date trait or by extracting time information from the population model (trajectory parameters). The following must be taken into consideration:
 * If the tree has a Date trait then the date (time) information associated with the trait is used.
 * If no Date Trait is found, then PhyDyn looks into the `PopModelODE` element:
-  * If `t1` is defined then the time of the most recent sample (tip) is set to the value of `t0`.
+  * If `t1` is defined then the time of the most recent sample (tip) is set to the value of `t1`.
   * If `t1` is not defined then the time of the most recent sample (tip) is set to the height of the tree.
 
 ### The 'forgiveT0' and 'Ne' parameters
