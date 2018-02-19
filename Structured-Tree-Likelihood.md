@@ -50,7 +50,7 @@ The `equations` parameter (replaces `solvePL`) determines the type of equations 
 
 * `equations=QL` (`solvePL=false`) correspond to an approximation on _comP_ that reduces the order of the number of equations to `n-by-n` per tree interval. Accuracy depends of the complexity of the population models. This set of equations correspond to the model denoted by _comQ_ in  [[2](Home#volzsiveroni)]. 
 
-* `equations=logQL` performs a logarithmic tranformation on _comQ_ such that the state probabilities _p_ik(t)_ are re-written as _u_ik(t) = log(p_ik(t)/(1-p_(t))_.
+* `equations=logQL` performs a logarithmic tranformation on _comQ_ such that the state probabilities _p_ik(t)_ are re-written as _u_ik(t) = log(p_ik(t)/(1-p_ik(t))_.
 
 The user can choose from a range of ODE solvers:
 ````
