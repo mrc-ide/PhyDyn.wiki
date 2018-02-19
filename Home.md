@@ -18,6 +18,7 @@ This Wiki provides information on PhyDyn's:
 * [Loggers](https://github.com/mrc-ide/PhyDyn/wiki/Loggers)
 
 ## References
+<a name="volz12"></a>
 * [1] Volz EM, 2012, Complex population dynamics and the coalescent under neutrality, Genetics, Vol:190, ISSN:0016-6731, Pages:187-201.
 <a name="volzsiveroni"></a>
 * [2] Volz EM and Siveroni IA, 2018, Bayesian phylodynamic inference with complex demographic and epidemiological models.
