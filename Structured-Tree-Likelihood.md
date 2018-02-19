@@ -45,10 +45,12 @@ The population trajectory given as input runs from time of origin t0 (a mandator
 
 PhyDyn calculates state probabilities and tree log-likelihoods by solving a set of ODEs along tree intervals. The user can choose between two methods (type of sets of equations):
 
-* `solvePL=true`, which solves a set of m-by-n equations per tree interval, where m is the number of demes and n the number of extant lineages. Each equation reasons about the probability of lineages being in a particular state (deme) at any given time. This method is usually more precise but computationally expensive for large number of demes or lineages. It may  also require, for complex examples (stiff systems), fine-tuning with the solver parameters and methods.
+* `equations=PL` (`solvePL=true`), which solves a set of m-by-n equations per tree interval, where m is the number of demes and n the number of extant lineages. Each equation reasons about the probability of lineages being in a particular state (deme) at any given time. This method is usually more precise but computationally expensive for large number of demes or lineages. It may  also require, for complex examples (stiff systems), fine-tuning with the solver parameters and methods.
 This method solves the system of equations [[2](Home#volzsiveroni)]
 
-* `solvePL=false` performs an approximation that reduces the order of the number of equations to `n-by-n`. Accuracy depends of the complexity of the population models.
+* `equations=QL` (`solvePL=false`) performs an approximation that reduces the order of the number of equations to `n-by-n`. Accuracy depends of the complexity of the population models.
+
+* `equations=logQL'
 
 The user can choose from a range of ODE solvers:
 ````
