@@ -34,7 +34,7 @@ Date information can be introduced via a Date trait or by extracting time inform
   * If `t1` is defined then the time of the most recent sample (tip) is set to the value of `t1`.
   * If `t1` is not defined then the time of the most recent sample (tip) is set to the height of the tree.
 
-### The 'forgiveT0' and 'Ne' parameters
+#### The 'forgiveT0' and 'Ne' parameters
 
 The population trajectory given as input runs from time of origin t0 (a mandatory parameter of PopModelODE) and t1, set by  the rules specified above. It is possible to be in a situation where the root of the tree precedes t0 e.g. if t0 is sampled. This means that part of the tree, from the root to t0, will have no population history associated to it. PhyDyn reacts to this situation depending on the values of two parameters, forgiveT0 and Ne:
 * If forgiveT0 is true (default) then PhyDyn switches to the coalescent with constan population size to model the source population. The value of Ne is taken from the Ne parameter, with default n*(n-1)/2*lambda.
