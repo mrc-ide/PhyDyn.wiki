@@ -1,11 +1,11 @@
 [Home](https://github.com/mrc-ide/PhyDyn/wiki/Home)
 
-[Population Model](https://github.com/mrc-ide/PhyDyn/wiki/Population-Model)
-- [General Population Model](https://github.com/mrc-ide/PhyDyn/wiki/Population-Model#the-popmodelode-class)
-- [Trajectory Generation](https://github.com/mrc-ide/PhyDyn/wiki/Trajectory-Generation)
-- [The Island Population Model](https://github.com/mrc-ide/PhyDyn/wiki/Island-Population-Model)
+[Population Model](Population-Model)
+- [General Population Model](Population-Model#the-popmodelode-class)
+- [Trajectory Generation](Trajectory-Generation)
+- [The Island Population Model](Island-Population-Model)
 
 
-[Structured Tree Likelihood](https://github.com/mrc-ide/PhyDyn/wiki/Structured-Tree-Likelihood)
+[Structured Tree Likelihood](Structured-Tree-Likelihood)
 
 [Loggers](Loggers)
