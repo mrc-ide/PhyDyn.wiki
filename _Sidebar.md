@@ -1,4 +1,4 @@
-[Home](https://github.com/mrc-ide/PhyDyn/wiki/Home)
+[Home](Home)
 
 [Population Model](Population-Model)
 - [General Population Model](Population-Model#the-popmodelode-class)

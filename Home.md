@@ -13,9 +13,9 @@ PhyDyn implements a structured coalescent model [1] for a large class of epidemi
 PhyDyn provides XML-ready classes for the specification of complex population models, generation of structured tree intervals and calculation of the log-likelihood of a structured dated tree conditional on a complex demographic history.
 
 This Wiki provides information on PhyDyn's:
-* [Population Model](https://github.com/mrc-ide/PhyDyn/wiki/Population-Model)
-* [Structured Tree Likelihood](https://github.com/mrc-ide/PhyDyn/wiki/Structured-Tree-Likelihood)
-* [Loggers](https://github.com/mrc-ide/PhyDyn/wiki/Loggers)
+* [Population Model](Population-Model)
+* [Structured Tree Likelihood](Structured-Tree-Likelihood)
+* [Loggers](Loggers)
 
 ## References
 <a name="volz12"></a>
