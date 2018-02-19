@@ -9,7 +9,7 @@ The STreeLikelihoodODE class calculates the log-likelihood of a genealogy given 
 </distribution>
 ````
 where `@popmodel` is reference to a `PopModelODE` element and '@tree' is a reference to a `Tree` element.
-[[2](Home#volzsiveroni)]
+
 
 It is important to take into consideration the following:
 * How to introduce population structure.
@@ -37,14 +37,17 @@ Date information can be introduced via a Date trait or by extracting time inform
 #### The 'forgiveT0' and 'Ne' parameters
 
 The population trajectory given as input runs from time of origin t0 (a mandatory parameter of PopModelODE) and t1, set by  the rules specified above. It is possible to be in a situation where the root of the tree precedes t0 e.g. if t0 is sampled. This means that part of the tree, from the root to t0, will have no population history associated to it. PhyDyn reacts to this situation depending on the values of two parameters, forgiveT0 and Ne:
-* If forgiveT0 is true (default) then PhyDyn switches to the coalescent with constan population size to model the source population. The value of Ne is taken from the Ne parameter, with default n*(n-1)/2*lambda.
-* If forgiveT0 is false, the log-likelihood is set to -Inf.
+* If `forgiveT0` is true (default) then PhyDyn switches to the coalescent with constan population size to model the source population. The value of Ne is taken from the Ne parameter, with default n*(n-1)/2*lambda.
+* If `forgiveT0` is false, the log-likelihood is set to `-Inf`.
 
 
 #### Equations and ODE Solvers
 
 PhyDyn calculates state probabilities and tree log-likelihoods by solving a set of ODEs along tree intervals. The user can choose between two methods (type of sets of equations):
+
 * `solvePL=true`, which solves a set of m-by-n equations per tree interval, where m is the number of demes and n the number of extant lineages. Each equation reasons about the probability of lineages being in a particular state (deme) at any given time. This method is usually more precise but computationally expensive for large number of demes or lineages. It may  also require, for complex examples (stiff systems), fine-tuning with the solver parameters and methods.
+This method solves the system of equations [[2](Home#volzsiveroni)]
+
 * `solvePL=false` performs an approximation that reduces the order of the number of equations to `n-by-n`. Accuracy depends of the complexity of the population models.
 
 The user can choose from a range of ODE solvers:
