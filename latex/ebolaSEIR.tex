@@ -1,0 +1,23 @@
+% convert -density 150 -scale 20% formulas.pdf  -quality 90 formulas.png 
+% convert -density 150  islandFormulas.pdf  -quality 90 islandFormulas.png 
+
+\documentclass{standalone}
+
+\usepackage{amsmath} 
+\usepackage{tikz}
+
+\begin{document}
+\begin{tikzpicture}
+\node[scale=1.0] {
+$
+\begin{array}{l}
+\dot{E} =   \beta(t) I_l(t)  +   \tau \beta(t) I_h(t)    -  (1-p_{h})\gamma_0 E(t) -  p_{h}\gamma_0 E(t)  \\
+\dot{I_l} =  (1-p_{h})\gamma_0 E(t) -  \gamma_1 I_l(t) \\
+\dot{I_h} = p_{h}\gamma_0 E(t) - \gamma_1  I_h(t)
+\end{array}
+$
+
+};
+\end{tikzpicture}
+\end{document}
+

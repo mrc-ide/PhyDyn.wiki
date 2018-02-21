@@ -10,11 +10,31 @@
 \begin{tikzpicture}
 \node[scale=1.0] {
 $
-\begin{array}{lll}
-F(t)_{I_l,E}  =  \beta(t) I_l(t)  & G(t)_{E,I_l} = (1-p_{hr})\gamma_0 E(t) & \mu(t)_{I_l} = \gamma_1 I_l(t)  \\
-F(t)_{I_h,E}  = \tau \beta(t) I_h(t) & G(t)_{E,I_h} = p_{hr}\gamma_0 E(t) &  \mu(t)_{I_h} = \gamma_1 I_h(t)  
+\begin{array}{l}
+\mathrm{demes} = \{ E, I_l, I_h \}   \quad \beta(t) = at+b    \quad\quad
+\mu(t)^\mathrm{T} = \boldsymbol{\left(\right.}   \, 0 \;\;  I_l(t) \;\;  I_h(t)  \,  \boldsymbol{\left.\right)}  \\  [1mm]
+%
+F(t) = \left(  \begin{array}{ccc}
+0 & 0 & 0 \\
+\beta(t) I_l(t) & 0 & 0 \\
+\tau \beta(t) I_h(t) & 0 & 0
+\end{array}
+\right)
+\quad
+G(t) = \left(  \begin{array}{ccc}
+0 & (1-p_{hr})\gamma_0 E(t) &  p_{hr}\gamma_0 E(t) \\
+0 & 0 & 0 \\
+0 & 0 & 0
+\end{array}
+\right) 
+%\begin{array}{lll}
+%F(t)_{I_l,E}  =  \beta(t) I_l(t)  & G(t)_{E,I_l} = (1-p_{hr})\gamma_0 E(t) & \mu(t)_{I_l} = \gamma_1 I_l(t)  \\
+%F(t)_{I_h,E}  = \tau \beta(t) I_h(t) & G(t)_{E,I_h} = p_{hr}\gamma_0 E(t) &  \mu(t)_{I_h} = \gamma_1 I_h(t)  \\
+%\end{array}
+%
 \end{array}
 $
+
 };
 \end{tikzpicture}
 \end{document}
