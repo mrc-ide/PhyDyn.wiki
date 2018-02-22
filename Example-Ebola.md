@@ -19,3 +19,35 @@ where pₕ specifies the fraction from E to Iₕ, with the ramainder going to I�
 
 The XML version:
 
+
+````xml
+<model spec='PopModelODE' id='seirmodel' evaluator="compiled"
+	     popParams='@initValues' modelParams='@rates'>
+  <definition spec='Definition'> beta = max(0.0, a*t + b) </definition>
+  <matrixeq spec='MatrixEquation' type="migration" origin="E" destination="Il"> gamma0*E*(1-p_h)  </matrixeq> 		
+  <matrixeq spec='MatrixEquation' type="migration" origin="E" destination="Ih"> gamma0*E*p_h </matrixeq> 
+		
+		
+		<matrixeq spec='MatrixEquation' type="birth"  origin="Il" destination="E"> 
+			beta*Il
+		 </matrixeq> 
+		
+		<matrixeq spec='MatrixEquation' type="birth"  origin="Ih" destination="E"> 
+			beta*Ih*tau
+		 </matrixeq> 
+		
+		<matrixeq spec='MatrixEquation' type="death" origin="Il">
+			gamma1*Il
+		</matrixeq> 
+		
+		<matrixeq spec='MatrixEquation' type="death" origin="Ih">
+			gamma1*Ih
+		</matrixeq> 
+			
+		<matrixeq spec='MatrixEquation' type="nondeme" origin="R"> 
+			gamma1*(Il + Ih)
+		</matrixeq>
+	</model>
+
+````
+
