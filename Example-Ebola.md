@@ -71,7 +71,7 @@ The analysis:
 * assumes incubation and infectiousness periods of 11.4 and 5 days respectively, and fixes pₕ at 20%.
 * estimates: the slope _a_ and intercept _b_ of  _β(t)_, the transmission risk ratio _tau_, and the initial number of infected E. 
 * uses a fixed tree. The tree was taken from one of the phylogenies estimated by Dudas and downsampled to 400 tips, with node annotations corresponding to time/dates in years.
-* does not include Date or Type traits: deme information is extracted directly from the taxa names while dates are taken from the tree newick string.
+* does not include Date or Type traits: deme information is extracted directly from the taxa names while dates are taken from the newick tree newick annotations.
 * does not have a `t1` parameter; this means that t1 is set to the height of the tree.
 
 
