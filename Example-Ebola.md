@@ -1,6 +1,6 @@
 # Ebola: a super-spreading SEIR model
 
-In this example we define a SEIR model for Ebola and apply it to phylogenies estimated by Dudas et.al. from whole genome sequences collected during the 2014-2015 Western African epidemic. 
+In this example we define a SEIRsuper-spreading model for Ebola and apply it to phylogenies estimated by Dudas et.al. from whole genome sequences collected during the 2014-2015 Western African epidemic. 
 
 A typical SEIR model  has the following form:
 
