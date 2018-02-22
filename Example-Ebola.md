@@ -8,8 +8,8 @@ A typical SEIR model  has the following form:
 
 where γ₀ is the rate at which infected hosts progress from an uninfectious exposed state (E) to an infectious state (I), and γ₁ is the rate at which infectious hosts die or recover. In a typical mass-action model, the per-capita transmission rate _β(t)_ is a function directly proportional to _S/(S+E+I+R)_. Instead we:
 
-* Define _β(t)_ as a linear function _at+b_, mainly to demonstrate the flexibility of the framework and package.
-* Model super-spreading by introducing two infectious compartments Iₗ (low risk) and Iₕ  (high risk), with per-capita transmission rates  _β(t)_ and _τβ(t)_ respectively, and trasmission risk ratio _τ > 1_. 
+* define _β(t)_ as a linear function _at+b_, mainly to demonstrate the flexibility of the framework and package.
+* model super-spreading by introducing two infectious compartments Iₗ (low risk) and Iₕ  (high risk), with per-capita transmission rates  _β(t)_ and _τβ(t)_ respectively, and trasmission risk ratio _τ > 1_. 
 
 The (Ebola) SEIR super-spreading model has the following form:
 
@@ -45,9 +45,9 @@ The population model above can be easily specified as a `PopModelODE` PhyDyn/BEA
 </model>
 ````
 
-We apply the SEIR super-spreading model to one of the Ebola virus phylogenies estimated from data collected during the 2014-2015 epidemic in Western Africa. 
+We apply the SEIR super-spreading model to one of the Ebola virus phylogenies estimated from data collected during the 2014-2015 epidemic in Western Africa (Dudas et.al.). 
 The resulting XML Beast/PhyDyn analysis file  can be found [here](https://github.com/mrc-ide/PhyDyn/blob/master/examples/ebola/ebolaSEIRhet.xml).
-The analysis assumes incubation and infectiousness periods of 11.4 and 5 days respectively, and fixes pₕ at 20%. The PhyDyn Ebola population model is completed with the following:
+The PhyDyn population model presented above is completed with the following:
 
 ````xml
 <rates spec="ModelParameters" id='rates'>	
@@ -67,10 +67,11 @@ The analysis assumes incubation and infectiousness periods of 11.4 and 5 days re
 </trajparams>	
 ````
 
-
-* The analysis estimates the slope _a_ and intercept _b_ of  _β(t)_, the transmission risk ratio _tau_, and the initial number of infected E. 
-* The analysis uses a fixed tree (taken from one of the phylogenies estimated by Dudas, downsampled to 400 tips) with node annotations corresponding to time/dates in years.
-* There are no Date or Type traits: deme information is extracted directly from the taxa names while dates are taken from the tree newick string.
-* There is no `t1` parameter; this means that t1 is set to the height of the tree.
+The analysis:
+* assumes incubation and infectiousness periods of 11.4 and 5 days respectively, and fixes pₕ at 20%.
+* estimates: the slope _a_ and intercept _b_ of  _β(t)_, the transmission risk ratio _tau_, and the initial number of infected E. 
+* uses a fixed tree. The tree was taken from one of the phylogenies estimated by Dudas and downsampled to 400 tips, with node annotations corresponding to time/dates in years.
+* does not include Date or Type traits: deme information is extracted directly from the taxa names while dates are taken from the tree newick string.
+* does not have a `t1` parameter; this means that t1 is set to the height of the tree.
 
 
