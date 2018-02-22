@@ -20,8 +20,7 @@ The corresponing death (μ), birth (F) and migration (G) matrices of the model a
 
 ![Ebola SEIR matrices](images/ebolaMatrix.png)
 
-The model above can be easily specified with a *PopModelODE* PhyDyn/BEAST object:
-
+The model above can be easily specified with a `PopModelODE` PhyDyn/BEAST object:
 
 ````xml
 <model spec='PopModelODE' id='seirmodel'
