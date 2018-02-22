@@ -1,0 +1,18 @@
+
+% convert -density 150  SEIR.pdf  -quality 90 SEIR.png 
+
+\documentclass{standalone}
+
+\usepackage{amsmath} 
+\usepackage{tikz}
+
+\begin{document}
+\begin{tikzpicture}
+\node[scale=1.0] {
+$
+\dot{E} = \beta(t)I(t)-\gamma_0 E(t) \quad\quad  \dot{I} = \gamma_0 E(t) - \gamma_1 I(t)
+$
+};
+\end{tikzpicture}
+\end{document}
+
