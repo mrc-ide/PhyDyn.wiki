@@ -16,11 +16,11 @@ The (Ebola) SEIR super-spreading model has the following form:
 where pₕ specifies the fraction from E to Iₕ, with the ramainder going to Iₗ.
 Note that the parametric description of _β(t)_ allows us to dispense with the specifications of _S(t)_ and _R(t)_.
 
-The corresponing death (μ), birth (F) and migration (G) matrices of the model are:
+The corresponing death (μ), birth (F) and migration (G) matrices are:
 
 ![Ebola SEIR matrices](images/ebolaMatrix.png)
 
-The model above can be easily specified with a `PopModelODE` PhyDyn/BEAST object:
+The model above can be easily specified as a `PopModelODE` PhyDyn/BEAST object:
 
 ````xml
 <model spec='PopModelODE' id='seirmodel'
@@ -43,3 +43,4 @@ The model above can be easily specified with a `PopModelODE` PhyDyn/BEAST object
 </model>
 ````
 
+The complete XML Beast file can be found [here](https://github.com/mrc-ide/PhyDyn/blob/master/examples/ebola/ebolaSEIRhet.xml)
