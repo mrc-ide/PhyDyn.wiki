@@ -6,7 +6,7 @@ A typical SEIR model  has the following form:
 
 ![SEIR model](images/SEIR.png)
 
-where γ₀ is the rate at which infected hosts progress from an uninfectious exposed state (E) to an infectious state (I), and γ₁ is the rate at which infectious hosts die or recover. In a typical mass-action model, the per-capita transmission rate _β(t)_ is a function directly proportional to _S/(S+E+I+R)_. For our Ebola SEIR model we:
+where γ₀ is the rate at which infected hosts progress from an uninfectious exposed state (E) to an infectious state (I), and γ₁ is the rate at which infectious hosts die or recover. In a typical mass-action model, the per-capita transmission rate _β(t)_ is a function directly proportional to _S/(S+E+I+R)_. Instead we:
 
 * Define _β(t)_ as a linear function _at+b_, mainly to demonstrate the flexibility of the framework and package.
 * Model super-spreading by introducing two infectious compartments Iₗ (low risk) and Iₕ  (high risk), with per-capita transmission rates  _β(t)_ and _τβ(t)_ respectively, and trasmission risk ratio _τ > 1_. 
@@ -44,6 +44,7 @@ The population model above can be easily specified as a `PopModelODE` PhyDyn/BEA
     gamma1*(Il + Ih) </matrixeq>
 </model>
 ````
+
 
 An XML Beast/PhyDyn analysis file built around our Ebola SEIR model can be found [here](https://github.com/mrc-ide/PhyDyn/blob/master/examples/ebola/ebolaSEIRhet.xml).
 The analysis assumes incubation and infectiousness periods of 11.4 and 5 days respectively, and fixes pₕ at 20%. The PhyDyn Ebola population model is completed with the following:
