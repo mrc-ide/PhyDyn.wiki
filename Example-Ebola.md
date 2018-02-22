@@ -1,3 +1,5 @@
+# Ebola: a super-spreader SEIR model
+
 In this example we present a modified SEIR model for Ebola and apply it to phylogenies estimated by Dudas et.al. for the 2014-2015 Western African epidemic. We extend the typical SEIR model to allow for super-spreading and model the per-capita transmission rate as a linear function in order to show the framework and package flexibility.
 
 A typical SEIR model  has the following form:
@@ -13,7 +15,7 @@ The (Ebola) SEIR super-spreading model has the following form:
 
 ![Ebola SEIR model](images/ebolaSEIR.png)
 
-where pₕ specifies the fraction of the exposed/infectious flow going from E to Iₕ, with the remainder going to Iₗ.
+where pₕ specifies the fraction of the exposed/infectious flow that goes (from E to Iₕ), with the remainder going to Iₗ.
 Note that the parametric description of _β(t)_ allows us to dispense with the specifications of _S(t)_ and _R(t)_.
 
 The corresponing death (μ), birth (F) and migration (G) matrices are:
