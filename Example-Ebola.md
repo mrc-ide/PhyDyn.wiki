@@ -13,14 +13,14 @@ The (Ebola) SEIR super-spreading model has the following form:
 
 ![Ebola SEIR model](images/ebolaSEIR.png)
 
-where pₕ specifies the fraction from E to Iₕ, with the ramainder going to Iₗ.
+where pₕ specifies the fraction of the exposed/infectious flow going from E to Iₕ, with the remainder going to Iₗ.
 Note that the parametric description of _β(t)_ allows us to dispense with the specifications of _S(t)_ and _R(t)_.
 
 The corresponing death (μ), birth (F) and migration (G) matrices are:
 
 ![Ebola SEIR matrices](images/ebolaMatrix.png)
 
-The model above can be easily specified as a `PopModelODE` PhyDyn/BEAST object:
+The population model above can be easily specified as a `PopModelODE` PhyDyn/BEAST object:
 
 ````xml
 <model spec='PopModelODE' id='seirmodel'
@@ -43,4 +43,29 @@ The model above can be easily specified as a `PopModelODE` PhyDyn/BEAST object:
 </model>
 ````
 
-The complete XML Beast file can be found [here](https://github.com/mrc-ide/PhyDyn/blob/master/examples/ebola/ebolaSEIRhet.xml)
+An XML Beast/PhyDyn analysis file built around our Ebola SEIR model can be found [here](https://github.com/mrc-ide/PhyDyn/blob/master/examples/ebola/ebolaSEIRhet.xml).
+The analysis assumes incubation and infectiousness periods of 11.4 and 5 days respectively, and fixes pₕ at 20%. The PhyDyn Ebola population model is completed with the following:
+
+````xml
+<rates spec="ModelParameters" id='rates'>	
+  <param spec='ParamValue' names='gamma0' values='32.01754'/>
+  <param spec='ParamValue' names='gamma1' values='73.0'/>
+  <param spec='ParamValue' names='p_h' values='0.20'/>
+  <param spec='ParamValue' names='a' values='@a'/>
+  <param spec='ParamValue' names='b' values='@b'/>
+  <param spec='ParamValue' names='tau' values='@tau'/>
+</rates>
+<trajparams id='initValues' spec='TrajectoryParameters' method="classicrk" 
+	    integrationSteps="1000" t0="-0.001" >
+  <initialValue spec="ParamValue" names='E' values='@initI0'  />
+  <initialValue spec="ParamValue" names='Il' values='1.0'  />
+  <initialValue spec="ParamValue" names='Ih' values='1.0'  />
+  <initialValue spec="ParamValue" names='R' values='0.0'  />
+</trajparams>	
+````xml
+
+
+The analysis estimates the slope _a_ and intercept _b_ of  _β(t)_, the transmission risk ratio _tau_, and the initial number of infected E. 
+
+We use a fixed tree (one of the phylogenies estimated by Dudas, downsampled to 400 tips) with node annotations corresponding to time/dates in years. There are no Date or Type traits: deme information is extracted directly from the taxa names while dates are taken from the tree newick string. Note that there is no `t1` parameter; this means that t1 is set to the height of the tree which, in this case, corresponds to the duration of the epidemic.
+
