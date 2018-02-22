@@ -62,7 +62,7 @@ The analysis assumes incubation and infectiousness periods of 11.4 and 5 days re
   <initialValue spec="ParamValue" names='Ih' values='1.0'  />
   <initialValue spec="ParamValue" names='R' values='0.0'  />
 </trajparams>	
-````xml
+````
 
 
 The analysis estimates the slope _a_ and intercept _b_ of  _β(t)_, the transmission risk ratio _tau_, and the initial number of infected E. 
