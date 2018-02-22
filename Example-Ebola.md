@@ -4,15 +4,16 @@ A typical SEIR model  has the following form:
 
 ![SEIR model](images/SEIR.png)
 
-where _γ0_ is the rate at which infected hosts progress from an uninfectious exposed state (E) to an infectious state (I), and _γ1_ is the rate atwhich infectious hosts die of recover. In a typical mass-action model, the per-capita transmission rate β is a function directly proportional to _S/(S+E+I+R)_. We extend/modify the SEIR model in the following way:
-* Define _β_ as a linear function _at+b_, mainly to demontrate the flexibility of the framework and package.
-* Model super-spreading by replacing the infectious state _I_ with _Il_ and _Ih_.
+where γ₀ is the rate at which infected hosts progress from an uninfectious exposed state (E) to an infectious state (I), and γ₁ is the rate at which infectious hosts die or recover. In a typical mass-action model, the per-capita transmission rate _β(t)_ is a function directly proportional to _S/(S+E+I+R)_. For our Ebola SEIR model we:
+
+* Define _β(t)_ as a linear function _at+b_, mainly to demonstrate the flexibility of the framework and package.
+* Model super-spreading by introducing two infectious compartments Iₗ (low risk) and Iₕ  (high risk), with per-capita transmission rates  _β(t)_ and _τβ(t)_ respectively, and trasmission risk ratio _τ > 1_. 
 
 The (Ebola) SEIR super-spreading model has the following form:
 
 ![Ebola SEIR model](images/ebolaSEIR.png)
 
-The model is matrix form:
+where pₕ specifies the fraction from E to Iₕ, with the ramainder going to Iₗ. The corresponing death (μ), birth (F) and migration (G) matrices of the model are:
 
 ![Ebola SEIR matrices](images/ebolaMatrix.png)
 
