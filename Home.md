@@ -17,7 +17,7 @@ This Wiki provides information on PhyDyn's:
 * [Structured Tree Likelihood](Structured-Tree-Likelihood)
 * [Loggers](Loggers)
 * Examples
-** [Ebola](Ebola-Example]
+* * [Ebola](Ebola-Example]
 
 ## References
 <a name="volz12"></a>
