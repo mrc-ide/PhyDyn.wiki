@@ -13,7 +13,9 @@ The (Ebola) SEIR super-spreading model has the following form:
 
 ![Ebola SEIR model](images/ebolaSEIR.png)
 
-where pₕ specifies the fraction from E to Iₕ, with the ramainder going to Iₗ. The corresponing death (μ), birth (F) and migration (G) matrices of the model are:
+where pₕ specifies the fraction from E to Iₕ, with the ramainder going to Iₗ.
+Note that the parametric description of _β(t)_ allows us to dispense with the specifications of _S(t)_ and _R(t)_.
+The corresponing death (μ), birth (F) and migration (G) matrices of the model are:
 
 ![Ebola SEIR matrices](images/ebolaMatrix.png)
 
@@ -24,30 +26,21 @@ The XML version:
 <model spec='PopModelODE' id='seirmodel' evaluator="compiled"
 	     popParams='@initValues' modelParams='@rates'>
   <definition spec='Definition'> beta = max(0.0, a*t + b) </definition>
-  <matrixeq spec='MatrixEquation' type="migration" origin="E" destination="Il"> gamma0*E*(1-p_h)  </matrixeq> 		
-  <matrixeq spec='MatrixEquation' type="migration" origin="E" destination="Ih"> gamma0*E*p_h </matrixeq> 
-		
-		
-		<matrixeq spec='MatrixEquation' type="birth"  origin="Il" destination="E"> 
-			beta*Il
-		 </matrixeq> 
-		
-		<matrixeq spec='MatrixEquation' type="birth"  origin="Ih" destination="E"> 
-			beta*Ih*tau
-		 </matrixeq> 
-		
-		<matrixeq spec='MatrixEquation' type="death" origin="Il">
-			gamma1*Il
-		</matrixeq> 
-		
-		<matrixeq spec='MatrixEquation' type="death" origin="Ih">
-			gamma1*Ih
-		</matrixeq> 
-			
-		<matrixeq spec='MatrixEquation' type="nondeme" origin="R"> 
-			gamma1*(Il + Ih)
-		</matrixeq>
-	</model>
-
+  <matrixeq spec='MatrixEquation' type="migration" origin="E" destination="Il">
+    gamma0*E*(1-p_h)  </matrixeq> 		
+  <matrixeq spec='MatrixEquation' type="migration" origin="E" destination="Ih">
+    gamma0*E*p_h </matrixeq> 		
+  <matrixeq spec='MatrixEquation' type="birth"  origin="Il" destination="E">
+    beta*Il </matrixeq> 	
+  <matrixeq spec='MatrixEquation' type="birth"  origin="Ih" destination="E"> 
+    beta*Ih*tau </matrixeq> 
+  <matrixeq spec='MatrixEquation' type="death" origin="Il">
+    gamma1*Il </matrixeq> 	
+  <matrixeq spec='MatrixEquation' type="death" origin="Ih">
+    gamma1*Ih
+  </matrixeq> 			
+  <matrixeq spec='MatrixEquation' type="nondeme" origin="R"> 
+    gamma1*(Il + Ih)</matrixeq>
+</model>
 ````
 
