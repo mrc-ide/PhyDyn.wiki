@@ -45,8 +45,8 @@ The population model above can be easily specified as a `PopModelODE` PhyDyn/BEA
 </model>
 ````
 
-
-An XML Beast/PhyDyn analysis file built around our Ebola SEIR model can be found [here](https://github.com/mrc-ide/PhyDyn/blob/master/examples/ebola/ebolaSEIRhet.xml).
+We apply the SEIR super-spreading model to one of the Ebola virus phylogenies estimated from data collected during the 2014-2015 epidemic in Western Africa. 
+The resulting XML Beast/PhyDyn analysis file  can be found [here](https://github.com/mrc-ide/PhyDyn/blob/master/examples/ebola/ebolaSEIRhet.xml).
 The analysis assumes incubation and infectiousness periods of 11.4 and 5 days respectively, and fixes pₕ at 20%. The PhyDyn Ebola population model is completed with the following:
 
 ````xml
