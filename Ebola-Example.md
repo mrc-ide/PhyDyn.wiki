@@ -68,7 +68,7 @@ The PhyDyn population model presented above is completed with the following:
 ````
 
 The analysis:
-* assumes incubation and infectiousness periods of 11.4 and 5 days respectively, and fixes pₕ at 20%.
+* assumes incubation and infectiousness periods of 11.4 and 5 days respectively, and fixes p<sub>h</sub> at 20%.
 * estimates: the slope _a_ and intercept _b_ of  _β(t)_, the transmission risk ratio _tau_, and the initial number of infected E. 
 * uses a fixed tree. The tree was taken from one of the phylogenies estimated by Dudas and downsampled to 400 tips, with node annotations corresponding to time/dates in years.
 * does not include Date or Type traits: deme information is extracted directly from the taxa names while dates are taken from the newick tree newick annotations.
