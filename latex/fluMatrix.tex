@@ -1,0 +1,37 @@
+
+% convert -density 150 -scale 20% fluMatrix.pdf  -quality 90 fluMatrix.png 
+% convert -density 150  fluMatrix.pdf  -quality 90 fluMatrix.png 
+
+\documentclass{standalone}
+
+\usepackage{amsmath} 
+\usepackage{tikz}
+
+\newcommand{\foi}{\mathit{foi}}
+\newcommand{\src}{\mathit{N_r}}
+
+\begin{document}
+\begin{tikzpicture}
+\node[scale=0.90] {
+$
+\begin{array}{l}
+\mathrm{demes} = \{ I, \src \} \quad\;\; N = S+I+R   \quad\;\;   \mu(t)^\mathrm{T} = \boldsymbol{\left(\right.}   \, \gamma I(t) \;\;  \gamma \src(t)  \,  \boldsymbol{\left.\right)}  \\  [1mm] 
+F(t) = \left(  \begin{array}{cc}
+\beta I(t) S(t) / N(t) & 0  \\
+0 &  \gamma \src(t)
+\end{array}
+\right) 
+\quad
+G(t) = \left(  \begin{array}{cc}
+0 & \eta I(t)  \\
+\eta I(t) &  0 
+\end{array}
+\right)
+%\dot{S} = (t > 2004.75) ? -\foi*I :  0.0  \\
+%\dot{R} = (t > 2004.75) ? \gamma * I : else 0.0
+\end{array}
+$
+};
+\end{tikzpicture}
+\end{document}
+

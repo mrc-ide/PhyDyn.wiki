@@ -1,0 +1,18 @@
+
+% convert -density 150  SIR.pdf  -quality 90 SIR.png 
+
+\documentclass{standalone}
+
+\usepackage{amsmath} 
+\usepackage{tikz}
+
+\begin{document}
+\begin{tikzpicture}
+\node[scale= 0.90] {
+$
+\quad \dot{I} = \beta(t)I(t)S(t)/N(t) - \gamma I(t) \quad\quad N(t) = S(t)+I(t)+R(t)
+$
+};
+\end{tikzpicture}
+\end{document}
+

@@ -1,0 +1,26 @@
+
+% convert -density 150 -scale 20% fluEquations.pdf  -quality 90 fluEquations.png 
+% convert -density 150  fluEquations.pdf  -quality 90 fluEquations.png 
+
+\documentclass{standalone}
+
+\usepackage{amsmath} 
+\usepackage{tikz}
+
+\newcommand{\foi}{\mathit{FoI}}
+\newcommand{\src}{\mathit{N_r}}
+
+\begin{document}
+\begin{tikzpicture}
+\node[scale=0.90] {
+$
+\begin{array}{lll}
+\dot{I} & = \beta I(t)S(t)/N(t) - \gamma I(t) & =  \gamma [R_0  S(t)/N(t)]  I(t) - \gamma I(t)  \\
+\dot{S} & =  -\beta I(t)S(t)/N(t) & =   \gamma [R_0  S(t)/N(t)]  I(t)    \\
+\dot{R} & = \gamma * I(t) &
+\end{array}
+$
+};
+\end{tikzpicture}
+\end{document}
+
