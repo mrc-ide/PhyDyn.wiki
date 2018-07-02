@@ -6,4 +6,13 @@ A typical SIR model has the following form:
 
 ![SIR model](images/SIR.png)
 
-where blah.
+where _I(t)_ is the number of infected and infectious hosts, _S(t)_ is the number of hosts susceptible to infection, _R(t)_ the number of hosts that have been infected and are now immune to this particular seasonal variant and _N(t)_ denotes the total population size.
+
+_β_ is the per-capita transmission rate,
+
+![Influenza model matrix](images/fluMatrix.png)
+
+![Influenza model equations](images/fluEquations.png)
+
+
+
