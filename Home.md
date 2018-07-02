@@ -16,7 +16,7 @@ This Wiki provides information on PhyDyn's:
 * [Population Model](Population-Model)
 * [Structured Tree Likelihood](Structured-Tree-Likelihood)
 * [Loggers](Loggers)
-* Examples: [Ebola](Ebola-Example)
+* Examples: [Ebola](Ebola-Example) and [Influenza](Influenza-Example).
 
 ## References
 <a name="volz12"></a>
