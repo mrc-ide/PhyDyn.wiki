@@ -11,6 +11,6 @@
 [Loggers](Loggers)
 
 Examples
-* [Seasonal human Influenza model](Influenza-Example)
+* [Seasonal human Influenza](Influenza-Example)
 * [Ebola Virus in Western Africa](Ebola-Example)
 
