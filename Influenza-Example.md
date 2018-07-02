@@ -1,14 +1,15 @@
 # Seasonal human Influenza: An extended SIR model
 
-In this example we model a single season of Influenza A virus (IAV) H3N2 and apply it 102 HA-1 sequences collected between 2004 and 2005 in New York state. Our model builds on a simple susceptible-infected-recovered (SIR) model which accounts for importations of lineages from a global reservoir of IAV.
+In this example we model a single season of Influenza A virus (IAV) H3N2 and apply it to 102 HA-1 sequences collected between 2004 and 2005 in New York state. Our model builds on a simple susceptible-infected-recovered (SIR) model which accounts for importations of lineages from a global reservoir of IAV.
 
 A typical SIR model has the following form:
 
 ![SIR model](images/SIR.png)
 
-where _I(t)_ is the number of infected and infectious hosts, _S(t)_ is the number of hosts susceptible to infection, _R(t)_ the number of hosts that have been infected and are now immune to this particular seasonal variant and _N(t)_ denotes the total population size.
+where _I(t)_ is the number of infected and infectious hosts, _β_ is the per-capita transmission rate, _S(t)_ is the number of hosts susceptible to infection, _R(t)_ the number of hosts that have been infected and are now immune to this particular seasonal variant and _N(t)_ denotes the total population size.
 
-_β_ is the per-capita transmission rate,
+Our model has two demes: _I_, corresponding to the IAV lineages circulating in New York, and _N_<sub>r</sub>, denoting lineages in the global IAV reservoir. The global reservoir is modelled as a constant-size coalescent process whereas transmission in _I_ follow the standard SIR model: new infections within New York state are generated at the rate _ βI(t)S(t)/N_.
+
 
 ![Influenza model matrix](images/fluMatrix.png)
 
