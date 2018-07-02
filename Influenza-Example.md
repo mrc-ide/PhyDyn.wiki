@@ -10,7 +10,7 @@ where _I(t)_ is the number of infected and infectious hosts, _β_ is the per-cap
 
 Our extended SIR model has two demes: _I_, corresponding to the IAV lineages circulating in New York, and _N_<sub>r</sub>, denoting lineages in the global IAV reservoir. The global reservoir is modelled as a constant-size coalescent process whereas transmission in _I_ follow the standard SIR model: new infections within New York state are generated at the rate _βI(t)S(t)/N_.
 
-The global reservoir is modelled as a constant-size coalescent process. Births within the reservoir do not vary through time and depend on the effective population size in that deme. Births balance deaths in the reservoir population, both with rates &gamma. 
+The global reservoir is modelled as a constant-size coalescent process. Births within the reservoir do not vary through time and depend on the effective population size in that deme. Births balance deaths in the reservoir population, both with  
 
 
 ![Influenza model matrix](images/fluMatrix.png)
