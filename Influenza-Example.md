@@ -4,6 +4,6 @@ In this example we model a single season of Influenza A virus (IAV) H3N2 and app
 
 A typical SIR model has the following form:
 
-![SEIR model](images/SEIR.png)
+![SIR model](images/SIR.png)
 
 where blah.
