@@ -54,8 +54,10 @@ The population model described above can be described as a `PopModelODE` PhyDyn/
   </matrixeq> 
 </model>
 ````
+Note that we have adapted our formulae to reflect the 2014-2015 flu season dates, beginning on September 2014 (t=2014.75). We assume a constant size coalescent process before the 2014-15 flu season, with the extended SIR model kicking off on t = 2014.75.
 
 The PhyDyn population model is completed with the following:
+
 ````xml
 <rates spec="ModelParameters" id='rates'>	
 	<param spec='ParamValue' names='gamma' values='@gamma'/>
@@ -71,6 +73,7 @@ The PhyDyn population model is completed with the following:
 		<initialValue spec="ParamValue" names='src' values='@srcSize'  />
 </trajparams>
 ````
+
 
 The analysis priors:
 * Migration rate <em>&eta;</em> (event per year): lognormal (log mean=1.38, log sd=1).
