@@ -74,7 +74,7 @@ The PhyDyn population model is completed with the following:
 </trajparams>
 ````
 
-We sample the migration rate `eta`, recovery rate `gamma` and reproduction number `R0` , as values as the initial values for the number of infected and susceptible, and the total population size of the global reservoir `srcSize`. The priors used are:
+We sample the migration rate `eta`, recovery rate `gamma` and reproduction number `R0` , as well as the initial values for the number of infected and susceptible, and the total population size of the global reservoir `srcSize`. The priors used are:
 * Migration rate <em>&eta;</em> (event per year): lognormal (log mean=1.38, log sd=1).
 * Recovery rate <em>&gamma;</em> (event per year): lognormal (log mean=4.8, log sd=0.25).
 * Reproduction number _R_<sub>0</sub>: lognormal (log mean=0, log sd=1).
