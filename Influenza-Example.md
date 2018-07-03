@@ -27,19 +27,16 @@ The population model described above can be described as a `PopModelODE` PhyDyn/
 ````xml
 <model spec='PopModelODE' id='flumodel' evaluator="compiled"
 	 popParams='@initValues' modelParams='@rates'>
+  <definition spec="Definition"> N = S + I + R </definition>	
 	<definition spec='Definition' >
 		foi = if (t > 2004.75) then R0*gamma*S/N
 		else gamma 
 	</definition>	
-	<definition spec="Definition">
-		N = S + I + R
-	</definition>	
+	
 	<matrixeq spec='MatrixEquation' type="birth"  origin="I" destination="I"> 
-		foi * I
-	</matrixeq> 	
+		foi * I  </matrixeq> 	
 	<matrixeq spec='MatrixEquation' type="death" origin="I">
-		gamma*I
-	</matrixeq> 	
+		gamma*I  </matrixeq> 	
 	<matrixeq spec='MatrixEquation' type="nondeme" origin="S">
 		if (t > 2004.75) then -foi*I
 		else 0.0 
