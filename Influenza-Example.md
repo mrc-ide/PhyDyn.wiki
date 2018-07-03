@@ -16,9 +16,55 @@ The resulting set of matrix equations for the model are:
 
 ![Influenza model matrix](images/fluMatrix.png)
 
-The reproduction number _R_<sub>0</sub> for this model is defined by <em>&beta; / &gamma;  </em>
+The reproduction number _R_<sub>0</sub> for this model is defined by <em>&beta; / &gamma;  </em>. We introduce _R_<sub>0</sub> and re-write the equations accordingly. The final equations look as follows:
 
 ![Influenza model equations](images/fluEquations.png)
 
+Note that the introduction of the global reservoir do not effect the dynamics of _I(t)_ over time: migrations between the reservoir and New York are balanced.
+
+The population model described above can be described as a `PopModelODE` PhyDyn/BEAST2 object:
+
+````xml
+<model spec='PopModelODE' id='flumodel' evaluator="compiled"
+	 popParams='@initValues' modelParams='@rates'>
+	<definition spec='Definition' >
+		foi = if (t > 2004.75) then R0*gamma*S/N
+		else gamma 
+	</definition>	
+	<definition spec="Definition">
+		N = S + I + R
+	</definition>	
+	<matrixeq spec='MatrixEquation' type="birth"  origin="I" destination="I"> 
+		foi * I
+	</matrixeq> 	
+	<matrixeq spec='MatrixEquation' type="death" origin="I">
+		gamma*I
+	</matrixeq> 	
+	<matrixeq spec='MatrixEquation' type="nondeme" origin="S">
+		if (t > 2004.75) then -foi*I
+		else 0.0 
+	</matrixeq>	
+	<matrixeq spec='MatrixEquation' type="nondeme" origin="R">
+		if (t > 2004.75) then gamma * I
+		else 0.0
+	</matrixeq>
+	<matrixeq spec='MatrixEquation' type="birth"  origin="src" destination="src"> 
+		gamma * src
+	</matrixeq> 
+	
+	<matrixeq spec='MatrixEquation' type="death" origin="src">
+		gamma * src
+	</matrixeq> 
+	
+	<matrixeq spec='MatrixEquation' type="migration"  origin="src" destination="I"> 
+		mu * I
+	</matrixeq> 
+	
+	<matrixeq spec='MatrixEquation' type="migration"  origin="I" destination="src"> 
+		mu * I
+	</matrixeq> 
+
+</model>
+````
 
 
