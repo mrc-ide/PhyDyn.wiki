@@ -48,9 +48,9 @@ The population model described above can be described as a `PopModelODE` PhyDyn/
   <matrixeq spec='MatrixEquation' type="death" origin="src">
     gamma * src  </matrixeq> 	
   <matrixeq spec='MatrixEquation' type="migration"  origin="src" destination="I"> 
-    mu * I  </matrixeq> 	
+    eta * I  </matrixeq> 	
   <matrixeq spec='MatrixEquation' type="migration"  origin="I" destination="src"> 
-    mu * I
+   eta * I
   </matrixeq> 
 </model>
 ````
@@ -60,7 +60,7 @@ The PhyDyn population model is completed with the following:
 <rates spec="ModelParameters" id='rates'>	
 	<param spec='ParamValue' names='gamma' values='@gamma'/>
 	<param spec='ParamValue' names='R0' values='@R0'/>
-	<param spec='ParamValue' names='mu' values='@mu'/>
+	<param spec='ParamValue' names='eta' values='@eta'/>
 </rates>
 
 <trajparams id='initValues' spec='TrajectoryParameters' method="classicrk" 
