@@ -10,11 +10,13 @@ where _I(t)_ is the number of infected and infectious hosts, _β_ is the per-cap
 
 Our extended SIR model has two demes: _I_, corresponding to the IAV lineages circulating in New York, and _N_<sub>r</sub>, denoting the effective population size of the global IAV reservoir. The global reservoir is modelled as a constant-size coalescent process whereas transmission (and death) in _I_ follow the standard SIR model: new infections within New York state are generated at the rate _βI(t)S(t)/N_ and deaths from the pool of infected are proportional to <em>&gamma;</em>.
 
-Births within the global reservoir do not vary through time and depend on the effective population size in that deme. Births balance deaths in the reservoir population, both with rates <em>&gamma;</em>_N(t)_<sub>r</sub>. Migration between the reservoir and New York is symmetric, with rate <em}&eta;</em>_I(t)_.
+Births within the global reservoir do not vary through time and depend on the effective population size in that deme. Births balance deaths in the reservoir population, both with rates <em>&gamma;</em>_N(t)_<sub>r</sub>. Migration between the reservoir and New York is symmetric, with rate <em>&eta;</em>_I(t)_.
 
 The resulting set of matrix equations for the model are:
 
 ![Influenza model matrix](images/fluMatrix.png)
+
+The reproduction number _R_<sub>0</sub> for this model is defined by <em>&beta; / &gamma;  </em>
 
 ![Influenza model equations](images/fluEquations.png)
 
