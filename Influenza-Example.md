@@ -67,4 +67,19 @@ The population model described above can be described as a `PopModelODE` PhyDyn/
 </model>
 ````
 
+The PhyDyn population model is completed with the following:
+````xml
+<rates spec="ModelParameters" id='rates'>	
+	<param spec='ParamValue' names='gamma' values='@gamma'/>
+	<param spec='ParamValue' names='R0' values='@R0'/>
+	<param spec='ParamValue' names='mu' values='@mu'/>
+</rates>
 
+<trajparams id='initValues' spec='TrajectoryParameters' method="classicrk" 
+			integrationSteps="500" rTol="0.01" aTol="1.0e-4" order="3" t0="2000.0"  >
+		<initialValue spec="ParamValue" names='R' values='0.0'  />
+		<initialValue spec="ParamValue" names='I' values='@initI0'  />
+		<initialValue spec="ParamValue" names='S' values='@initS0'  />
+		<initialValue spec="ParamValue" names='src' values='@srcSize'  />
+</trajparams>
+````
