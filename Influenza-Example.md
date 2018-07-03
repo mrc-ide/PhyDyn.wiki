@@ -71,3 +71,13 @@ The PhyDyn population model is completed with the following:
 		<initialValue spec="ParamValue" names='src' values='@srcSize'  />
 </trajparams>
 ````
+
+The analysis:
+*  Priors:
+  * Migration rate <em>&eta;</em> (event per year): lognormal (log mean=1.38, log sd=1).
+  * Recovery rate <em>&gamma;</em> (event per year): lognormal (log mean=4.8, log sd=0.25).
+  * Reproduction number _R_<sub>0</sub>: lognormal (log mean=0, log sd=1).
+  * Reservoir size _N_<sub>r</sub>: lognormal (log mean=9.2, log sd=1).
+  * Initial number of infected in September 2004: lognormal (log mean=0, log sd=1).
+  * Initial number of susceptible in September 2004: lognormal (log mean=9.2, log sd=1).
+
