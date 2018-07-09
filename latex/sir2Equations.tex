@@ -1,0 +1,24 @@
+% convert -density 150 -scale 20% sir2Equations.pdf  -quality 90 sir2Equations.png 
+% convert -density 150  sir2Equations.pdf  -quality 90 sir2Equations.png  
+
+\documentclass{standalone}
+
+\usepackage{amsmath} 
+\usepackage{tikz}
+
+\begin{document}
+\begin{tikzpicture}
+\node[scale=1.0] {
+$
+\begin{array}{l}
+%\dfrac{d}{dt}
+\dot{I_0} =  S(\beta_0  I_0 + \beta_1  I_1) - \gamma_0 I_0  \\[\medskipamount]
+%\dfrac{d}{dt}
+\dot{I}_1  =  \gamma_0 I_0- \gamma_1 I_1     \\[\medskipamount]
+\dot{S} = bS - S(\beta_0  I_0 + \beta_1  I_1)
+\end{array}
+$
+};
+\end{tikzpicture}
+\end{document}
+
