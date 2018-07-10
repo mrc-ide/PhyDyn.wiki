@@ -75,4 +75,4 @@ The resulting the trajectory plot file is `sir2.csv.png`:
 
 ![SIR2 trajectory](images/sir2.csv.png)
 
-
+Sample [link](images/)
