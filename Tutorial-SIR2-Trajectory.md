@@ -12,3 +12,7 @@ The birth (F), migration (G) and death matrices for this model are:
 
 ![SIR2 model](images/sir2Matrix.png)
 
+## PhyDyn: PopModelODE and TrajectoryOut classes
+
+In PhyDyn, population models are specified using the `PopModelOD` class. A `PopModelODE` object is usually associated to a `STreeLikelihoodODE` object which can then be used as part of a full BEAST2 analysis as, for example, a tree prior. However, since (at least for now) we only want test our specification, we will use the `TrajectoryOut` class. 
+
