@@ -24,9 +24,8 @@ BEAST2/PhyDyn take XML files as input. XML files for BEAST2 tree sampling analys
 ```
   > cp sir2TrajectoryTemplate.xml sir2Trajectory.xml 
 ```
-The XML file contains the skeleton of a use-case of the TrajectoryOut class, tailored to our example and with place-holders for our model specification. Open the XML file and edit the following:
-
-* Replace `--insert-equations--` with:
+The XML file contains the skeleton of a use-case of the TrajectoryOut class, tailored to our example and with place-holders for our model specification. 
+* Open sir2Trajectory.xml in a text editor. Replace `--insert-equations--` with:
 ```xml
   <definition spec='Definition' > k0 = beta0*S  </definition>
   <definition spec='Definition' > k1 = beta1*S </definition>
