@@ -72,6 +72,7 @@ The plotSIR2.R script plots the values of _S_,_I0_ and _I1_ stored in the csv fi
   > Rscript plotSIR2.R sir2.csv
 ```
 The resulting the trajectory plot file is `sir2.csv.png`:
+
 ![SIR2 trajectory](images/sir2.csv.png)
 
 
