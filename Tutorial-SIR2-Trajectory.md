@@ -4,7 +4,11 @@ The population model specification is the most important input to a PhyDyn analy
 
 ## The Model
 
-As running example, let’s consider a two-deme SIR model where _S_ denotes the number of hosts that are susceptible, and _I0_ and _I1_ denote early and chronic infection stages, respectively. Upon infection, hosts enter the state _I0_ of average duration _1/γ0_ and transmit infection at a rate _β1_. Infected hosts in _I0_ progress to state _I1_ of average duration _1/γ1_ with transmission rate _β1_. The natural birth rate for _S_ is _b_.The equations that describe the system are as follows:
+As running example, let’s consider a two-deme SIR model where _S_ denotes the number of hosts that are susceptible, and _I0_ and _I1_ denote early and chronic infection stages, respectively. Upon infection, hosts enter the state _I0_ of average duration _1/γ0_ and transmit infection at a rate _β1_. Infected hosts in _I0_ progress to state _I1_ of average duration _1/γ1_ with transmission rate _β1_. The natural birth rate for _S_ is _b_. The equations that describe the system are as follows:
 
 ![SIR2 model](images/sir2Equations.png)
+
+The birth (F), migration (G) and death matrices for this model are:
+
+![SIR2 model](images/sir2Matrix.png)
 
