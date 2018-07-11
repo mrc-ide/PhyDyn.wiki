@@ -2,7 +2,7 @@
 
 The population model specification is the most important input to a PhyDyn analysis. Before setting up the parameters for a MCMC BEAST2 analysis, it is recommended to define and test the population model Ordinary Differential Equations (ODEs) beforehand in order to identify conceptual and specification errors  eg. errors related to PhyDyn's syntax.
 
-The files used in this tutorial can be found in the (examples/SIR2)[https://github.com/mrc-ide/PhyDyn/tree/master/examples/SIR2] directory of the (PhyDyn)[https://github.com/mrc-ide/PhyDyn] repository.
+The files used in this tutorial can be found in the [examples/SIR2](https://github.com/mrc-ide/PhyDyn/tree/master/examples/SIR2) directory of the [PhyDyn](https://github.com/mrc-ide/PhyDyn) repository.
 
 ## The Model
 
