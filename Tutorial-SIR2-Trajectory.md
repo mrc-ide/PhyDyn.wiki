@@ -83,11 +83,11 @@ The resulting  trajectory plot file is `sir2.csv.png`:
 
 ## Simplifying the XML
 
-Editing the `PopModelODE` XML object is not complicated but can get cumbersome for bigger examples. In response to this, the last versions PhyDyn provide a more succinct way of entering the population model matrix formulas into the XML. Recall the execution of the trajectory PhyDyn XML:
+Editing the `PopModelODE` XML object can get cumbersome for bigger examples. In response to this, the last versions PhyDyn provide a more succinct way of entering the population model matrix formulas into the XML. Recall the execution of the trajectory PhyDyn XML:
 ```
   > beast sir2Trajectory.xml
 ```
-PhyDyn prints a text version of the model to standard input. The first oart of the output should look like this:
+Upon execution, PhyDyn prints a text version of the model to standard input. The first part of the output should looks like this:
 ```
 model-name = twodeme;
 definitions = {
@@ -100,9 +100,14 @@ equations = {
   G(I0,I1) = gamma0*I0;
   D(I0) = 0;
   D(I1) = gamma1*I1;
-  S = b*S-(beta0*I0+beta1*I1)*S;
+  dot(S) = b*S-(beta0*I0+beta1*I1)*S;
 }
 ```
-The model formulas are split into two: definitions and equations.
+The model formulas, definitions and equations, are entered as lists of semi-colon-separated assignments, where the right-hand-side correspond to the arithmetical expressions used in the original XML. In some cases, the printed expressions may contain extra parenthesis that should make make more explicit the parsing rules of PhyDyn's syntax. 
+
+The left-hand-side of the matrix equations correspond to:
+*  Entries to the birth`F(<source-deme>,<target-deme>)`, migration `F(<source-deme>,<target-deme>)` and `D(<deme>)` matrices.
+* `dot(<nondeme>)`
+
 
 
