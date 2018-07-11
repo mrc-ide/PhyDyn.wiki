@@ -106,8 +106,27 @@ equations = {
 The model formulas, definitions and equations, are entered as lists of semi-colon-separated assignments, where the right-hand-side correspond to the arithmetical expressions used in the original XML. In some cases, the printed expressions may contain extra parenthesis that should make make more explicit the parsing rules of PhyDyn's syntax. 
 
 The left-hand-side of the matrix equations correspond to:
-*  Entries to the birth`F(<source-deme>,<target-deme>)`, migration `F(<source-deme>,<target-deme>)` and `D(<deme>)` matrices.
-* `dot(<nondeme>)`
+*  Entries to the birth`F(<source-deme>,<target-deme>)`, migration `G(<source-deme>,<target-deme>)` and `D(<deme>)` matrices.
+* Non-deme derivatives `dot(<nondeme>)`
 
+The text output has been defined such that it can be parsed back into their corresponding matrix equations. The new XML format replaces the `<definition>` and `<matrixeq>` components with two XML elements: `<definitions>` and `<matrixeqs>`. 
 
+* Copy your `sir2Trajectory.xml` file to `sir2TrajectoryFinal.xml. Open the new file in a text editor. Go to the `spec=PopModelODE` component and replace all the `<definition>` and `<matrixeq>` entries with:
+```xml
+   <definitions spec='Definitions' > 
+  	k0 = beta0*S; k1 = beta1*S;
+   </definitions> 
+   <matrixeqs spec="MatrixEquations">
+     F(I0,I0) = k0*I0;
+     F(I1,I0) = k1*I1;
+     G(I0,I1) = gamma0*I0;
+     D(I0) = 0;
+     D(I1) = gamma1*I1;
+     dot(S) = b*S-(beta0*I0+beta1*I1)*S;
+   </matrixeqs>
+```
+* Go the `final` parameter in the `TrajectoryOut` component and replace `sir2.csv` with `sir2Final.csv`. The resulting file should look like [this](https://github.com/mrc-ide/PhyDyn/blob/master/examples/SIR2/sir2TrajectoryFinal0.xml).
+* Save and run the file using BEAST2. The printed text version of the model should be the same as the one obtained from the previous run. The generated `sir2Final.csv` should be identical to `sir.csv`.
+
+Generate a new plot with the `plotSIR2
 
