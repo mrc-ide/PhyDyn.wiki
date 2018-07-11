@@ -81,3 +81,28 @@ The resulting  trajectory plot file is `sir2.csv.png`:
 
 ![SIR2 trajectory](images/sir2.csv.png)
 
+## Simplifying the XML
+
+Editing the `PopModelODE` XML object is not complicated but can get cumbersome for bigger examples. In response to this, the last versions PhyDyn provide a more succinct way of entering the population model matrix formulas into the XML. Recall the execution of the trajectory PhyDyn XML:
+```
+  > beast sir2Trajectory.xml
+```
+PhyDyn prints a text version of the model to standard input. The first oart of the output should look like this:
+```
+model-name = twodeme;
+definitions = {
+  k0 = beta0*S;
+  k1 = beta1*S;
+}
+equations = {
+  F(I0,I0) = k0*I0;
+  F(I1,I0) = beta1*S*I1;
+  G(I0,I1) = gamma0*I0;
+  D(I0) = 0;
+  D(I1) = gamma1*I1;
+  S = b*S-(beta0*I0+beta1*I1)*S;
+}
+```
+The model formulas are split into two: definitions and equations.
+
+
