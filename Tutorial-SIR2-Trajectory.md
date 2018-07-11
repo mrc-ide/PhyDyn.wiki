@@ -22,7 +22,7 @@ In PhyDyn, population models are specified using the `PopModelODE` class. A `Pop
 
 BEAST2/PhyDyn take XML files as input. XML files for BEAST2 tree sampling analyses are quite complex and difficult to read and edit, even for an expert user. Fortunately, PhyDyn population models are relatively easy to specify. The instructions below show how to write the PhyDyn XML specification of our sample two-deme SIR model. 
 
-* Download the sir2TrajectoryTemplate.xml to your local directory. Make a copy and re-name it to sir2Trajectory.xml.
+* Download the [sir2TrajectoryTemplate.xml](https://github.com/mrc-ide/PhyDyn/blob/master/examples/SIR2/sir2TrajectoryTemplate.xml) to your local directory. Make a copy and re-name it to sir2Trajectory.xml.
 ```
   > cp sir2TrajectoryTemplate.xml sir2Trajectory.xml 
 ```
