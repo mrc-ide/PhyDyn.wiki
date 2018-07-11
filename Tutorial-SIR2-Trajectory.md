@@ -16,7 +16,7 @@ The birth (F), migration (G) and death matrices for this model are:
 
 The rest of this tutorial shows how to specify our two-deme SIR model as BEAST2/PhyDyn XML files.
 
-## PhyDyn: PopModelODE and TrajectoryOut classes
+## PopModelODE: From formulae to XML
 
 In PhyDyn, population models are specified using the `PopModelODE` class. A `PopModelODE` object is usually  linked to a `STreeLikelihoodODE` object which can then be used by a full BEAST2 analysis as, for example, a tree prior. At this point of the analysis workflow, our main concern is to test our population model specification. The recommended way to do this and consequently, the recommended way to start any PhyDyn analysis, is to use the `TrajectoryOut` class.
 
@@ -42,7 +42,10 @@ The XML file contains the skeleton of a use-case of the TrajectoryOut class, tai
 <matrixeq spec="MatrixEquation" type="nondeme" origin="S"> 
     b*S - (beta0*I0+ beta1*I1)*S  </matrixeq>
 ```
-Note the one-to-one correspondence between the `matrixeq` XML entries and the matrix equations above, with equation types birth, migration and death matching entries in _F_, _G_ and _mu_. Non-demes, such as _S_, use a special equation type: _nondeme_.
+
+Note the one-to-one correspondence between the `matrixeq` XML entries and the matrix equations above, with equation types birth, migration and death matching entries in _F_, _G_ and _mu_. Non-demes, such as _S_, use a special equation type: _nondeme_. 
+
+We have also added a couple of definitions, _k0_ and _k1_. Definitions are executed before the evaluation of the derivatives defined by the matrix equations. They are used to avoid code repetition and simplify the formulas. Above, they are included just as an example - they add no value to the specification.
 
 The model is 'closed' by providing values to its free-variables: model parameters (usually rates), (non)deme initial values (at time t0), and the initial and final times of the trajectory (t0 and t1). 
 * Replace `--insert-model-parameters--` with:
