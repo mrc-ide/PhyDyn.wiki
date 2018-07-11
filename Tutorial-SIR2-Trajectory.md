@@ -2,6 +2,8 @@
 
 The population model specification is the most important input to a PhyDyn analysis. Before setting up the parameters for a MCMC BEAST2 analysis, it is recommended to define and test the population model Ordinary Differential Equations (ODEs) beforehand in order to identify conceptual and specification errors  eg. errors related to PhyDyn's syntax.
 
+The files used in this tutorial can be found in the (examples/SIR2)[https://github.com/mrc-ide/PhyDyn/tree/master/examples/SIR2] directory of the (PhyDyn)[https://github.com/mrc-ide/PhyDyn] repository.
+
 ## The Model
 
 As running example, let’s consider a two-deme SIR model where _S_ denotes the number of hosts that are susceptible, and _I0_ and _I1_ denote early and chronic infection stages, respectively. Upon infection, hosts enter the state _I0_ of average duration _1/γ0_ and transmit infection at a rate _β1_. Infected hosts in _I0_ progress to state _I1_ of average duration _1/γ1_ with transmission rate _β1_. The natural birth rate for _S_ is _b_. The equations that describe the system are as follows:
