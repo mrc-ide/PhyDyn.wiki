@@ -52,8 +52,8 @@ Upon execution, PhyDyn's XMLGenerator creates the `sir2Likelihood.xml' file with
 * A tree object with spec `TreeParser` and with the contents of the input tree file, `sirMaster.nwk` verbatim.
 * A `TaxonSet` with taxa ids extracted from the tree tips.
 * The population model specification (`PopModelODE`) included in the original file.
-* A `StreeLikelihoodODE` object.
-* A `LikelihoodOut` object with default parameters and references to the TreeParser and PopModelODE objects.
+* `id=stlh`: A `StreeLikelihoodODE` object with default parameters and references to the TreeParser and PopModelODE objects.
+* A `LikelihoodOut` object pointing to `stlh`.
 
 The new file is ready to go:
 ```
