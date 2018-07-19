@@ -111,7 +111,7 @@ The left-hand-side of the matrix equations correspond to:
 
 The text output has been defined such that it can be parsed back into their corresponding matrix equations. The new XML format replaces the `<definition>` and `<matrixeq>` components with two XML elements: `<definitions>` and `<matrixeqs>`. 
 
-* Copy your `sir2Trajectory.xml` file to `sir2TrajectoryFinal.xml. Open the new file in a text editor. Go to the `spec=PopModelODE` component and replace all the `<definition>` and `<matrixeq>` entries with:
+* Copy your `sir2Trajectory.xml` file to `sir2TrajectoryFinal.xml`. Open the new file in a text editor. Go to the `spec=PopModelODE` component and replace all the `<definition>` and `<matrixeq>` entries with:
 ```xml
    <definitions spec='Definitions' > 
   	k0 = beta0*S; k1 = beta1*S;
