@@ -43,5 +43,24 @@ with
      adjustTipHeights="true" createDateTrait="false" createTypeTrait="false" />
 ```
 
+Execute the file by running BEAST2/Phydyn:
+```
+  > beast sir2Generate.xml
+```
 
+Upon execution, PhyDyn's XMLGenerator creates the `sir2Likelihood.xml' file with the following components:
+* A tree object with spec `TreeParser` and with the contents of the input tree file, `sirMaster.nwk` verbatim.
+* A `TaxonSet` with taxa ids extracted from the tree tips.
+* The population model specification (`PopModelODE`) included in the original file.
+* A `StreeLikelihoodODE` object.
+* A `LikelihoodOut` object with default parameters and references to the TreeParser and PopModelODE objects.
+
+The new file is ready to go:
+```
+> beast sir2Likelihood.xml 
+File: sir2Likelihood.xml seed: 127 threads: 1
+model-name = twodeme;
+.... model definition
+logP=-1128.9024695637336
+```
 
