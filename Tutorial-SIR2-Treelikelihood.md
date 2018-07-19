@@ -11,5 +11,14 @@ For this example (and the following tutorial) we will work with a 100-tip tree g
 ```
   > Rscript genSIR2Trees.R <num-trees>
 ```
-The R script calls BEAST with the MASTER file sir2Master.xml as input; in order for this to work, MASTER should be loaded (standalone MASTER versions can be used by changing the `master` variable in the script). The MASTER model describes the same two-model population model we are working with but specified in terms of Chemical Master Equations. The specification instructs MASTER to start the simulation with initial values 999,1 and 0 for `S`, `I0` and `I1`, respectively, and sample 200 demes (tree tips) at time 20. The resulting tree is stored in Nexus format and then processed by the script. Trees with less than 200 tips are discarded.
+The R script calls BEAST with the MASTER file sir2Master.xml as input; in order for this to work, MASTER should be loaded (standalone MASTER versions can be used by changing the `master` variable in the script). The MASTER model describes the same two-model population model we are working with but specified in terms of Chemical Master Equations (CME). The specification instructs MASTER to start the simulation with initial values 999,1 and 0 for `S`, `I0` and `I1`, respectively, and sample 200 demes (tree tips) at time 20. The resulting tree is stored in Nexus format by MASTER, processed by the script (eg. trees with less than 200 tips are discarded) and written back in Newick format.
+
+The MASTER CME specification labels the equation components. This information (labels) is used to produce a labelled tree. In our context, it produces a structured phylogenetic tree with tips labeled with deme information. For example, the following extract from sir2Master.nwk
+```
+((95_I0:0.009020825955,96_I0:0.009020825955):1.633546797,97_I1:1.642567623):1.326547235
+```
+shows that tips 95,96 and 97 correspond to demes `I0`,`I0` and `I1`, respectively.
+
+
+
 
