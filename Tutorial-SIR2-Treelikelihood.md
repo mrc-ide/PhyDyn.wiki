@@ -48,12 +48,12 @@ Execute the file by running BEAST2/Phydyn:
   > beast sir2Generate.xml
 ```
 
-Upon execution, PhyDyn's XMLGenerator creates the `sir2Likelihood.xml' file with the following components:
-* A tree object with spec `TreeParser` and with the contents of the input tree file, `sirMaster.nwk` verbatim.
-* A `TaxonSet` with taxa ids extracted from the tree tips.
+Upon execution, PhyDyn's XMLGenerator creates the `sir2Likelihood.xml` file with the following components:
+* A Tree XML element (spec `TreeParser`) with the contents of the Newick input tree file `sirMaster.nwk` verbatim.
+* A `TaxonSet` element with taxa ids extracted from the annotated tree tips.
 * The population model specification (`PopModelODE`) included in the original file.
-* `id=stlh`: A `StreeLikelihoodODE` object with default parameters and references to the TreeParser and PopModelODE objects.
-* A `LikelihoodOut` object pointing to `stlh`.
+* `id=stlh`: A `StreeLikelihoodODE` object with default parameters, and references to the TreeParser and PopModelODE objects.
+* A `LikelihoodOut` XML element pointing to `stlh`. 
 
 The new file is ready to go:
 ```
