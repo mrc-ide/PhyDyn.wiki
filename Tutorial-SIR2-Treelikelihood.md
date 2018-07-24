@@ -54,8 +54,8 @@ Upon execution, PhyDyn's XMLGenerator creates the `sir2Likelihood.xml` file with
 * `id="twodeme"`:The population model specification (`PopModelODE`) included in the original file.
 * `id="stlh"`: A `StreeLikelihoodODE` object with default parameters, and references to the TreeParser and PopModelODE objects.
 * A `LikelihoodOut` XML element pointing to the likelihood element `stlh`:
- ```
-  <run spec='LikelihoodOut' stlikelihood='@stlh' />
+ ```xml
+      <run spec='LikelihoodOut' stlikelihood='@stlh' />
 ```
 
 The new file is ready to go:
