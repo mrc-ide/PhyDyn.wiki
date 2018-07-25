@@ -27,9 +27,9 @@ shows that tips 95,96 and 97 correspond to demes `I0`,`I0` and `I1`, respectivel
 
 ## XML Generation
 
-This part of the tutorial shows how to use `XMLGenerator` XML element to generate ready-to-use PhyDyn XML files. We'll start by generating a PhyDyn analysis that outputs the likelihood of a phylogenetic tree given a population a population trajectory. In order to do this, we need a population model specification and a phylogenetic tree. 
+This part of the tutorial shows how to use `XMLGenerator` XML element to generate ready-to-use PhyDyn XML files. We'll start by generating a PhyDyn analysis that outputs the likelihood of a phylogenetic tree given a population a population trajectory. In order to do this, we need a population model specification (`two-deme`) and a phylogenetic tree (`sir2Master.nwk`). 
 
-Copy the PhyDyn file sir2Trajectory0.xml (or your sir2TrajectoryFinal file created in the previous tutorial) and name it sir2Generate.xml.
+Copy the PhyDyn file `sir2Trajectory0.xml` (or the `sir2TrajectoryFinal.xml` file created in the previous tutorial) and name it `sir2Generate.xml`.
 ```
   > cp sir2Trajectory0.xml sir2Generate.xml.
 ```
@@ -49,7 +49,7 @@ Execute the file by running BEAST2/Phydyn:
 ```
   > beast sir2Generate.xml
 ```
-The previous step creates the `sir2Likelihood.xml` (`outputFile` parameter). The new file is ready to go:
+The previous step creates a new file: `sir2Likelihood.xml` (`outputFile` parameter). The new file is ready to go:
 ```
 > beast sir2Likelihood.xml 
 File: sir2Likelihood.xml seed: 127 threads: 1
@@ -57,6 +57,7 @@ model-name = twodeme;
 .... model definition
 logP=-1128.9024695637336
 ```
+The
 
 Upon execution, PhyDyn's XMLGenerator creates the `sir2Likelihood.xml` file with the following components:
 * `id="twodeme-tree"`: A Tree XML element (spec `TreeParser`) with the contents of the Newick input tree file `sirMaster.nwk` verbatim.
