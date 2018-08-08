@@ -1,12 +1,13 @@
 # XML Generation: Calculating a structured tree likelihood
 
-The goal of these tutorials is to introduce, step-by-step, PhyDyn's (BEAST2) components, analyses and tools. The tutorial sequence also suggests a work-flow. The first step of this work-flow consists on the definition and execution (test) of the population model we are planning to use in our analyses. The final output of this initial step ([Tutorial](Tutorial-SIR2-Trajectory)) is an XML `PopModelODE` specification that, when plugged to a `TrajectoryOutput` object, generates a csv file with the trajectory time-series. 
+The goal of these tutorials is to introduce, step-by-step, PhyDyn's (BEAST2) components, analyses and tools. The tutorial sequence also suggests a work-flow. The first step of this work-flow consists on the definition and execution (test) of the population model we are planning to use in our analyses. The output of this initial step ([Tutorial](Tutorial-SIR2-Trajectory)) is an XML `PopModelODE` specification that, when plugged to a `TrajectoryOutput` object, generates a csv file with the trajectory time-series. 
 
-In this tutorial we show how to use our XML generator to create a PhyDyn `STreeLikelihoodODE` XML object. An `STreeLikelihoodODE` object is used to compute the likelihood of a given phylogenetic tree with respect to a population model trajectory. It needs the following input:
+In this tutorial we show how to use PhyDYn's XML generator to create and test a PhyDyn `STreeLikelihoodODE` XML object. A `STreeLikelihoodODE` object is a BEAST `CalculationNode` that  computes the likelihood of a given phylogenetic tree with respect to a population model trajectory. In the previous tutorial, we defined the `two-deme` PhyDyn population model by working directly on an XML file. This is the recommended way of defining PhyDyn models i.e. to use a text editor to create and modify a BEAST/PhyDyn XML file. However, XML editing becomes a challenging and time-consuming task for even simple BEAST/PhyDyn analyses. For example, a `STreeLikelihoodODE` object requires the following components:
 * A population model (`PopModelODE` ) object. We use the `two-deme` defined in the previous tutorial.
 * A phylogenetic tree. Our example uses a `TreeParser` object associated to a Newick string.
 * A `TaxonSet` used to link the tree's nodes to data (TraitSet).
 * A Type trait and a Date Trait (optional).
+
 
 In this tutorial we introduce phylogenetic trees.
 
