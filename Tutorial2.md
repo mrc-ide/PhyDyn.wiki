@@ -1,8 +1,10 @@
 # XML Generation: Calculating a structured tree likelihood
 
 Tutorial objectives:
-* Show how to use PhyDyn's XML generator to create and test a PhyDyn `STreeLikelihoodODE` XML object
+* Show how to use PhyDyn's XML generator to create and test a PhyDyn `STreeLikelihoodODE` XML object.
 * Describe the basics of `STreeLikelihoodODE`.
+
+## Introduction
 
 The goal of these tutorials is to introduce, step-by-step, PhyDyn's (BEAST2) components, analyses and tools. The tutorial sequence also suggests a work-flow. The first step of this work-flow consists on the definition and execution (test) of the population model we are planning to use in our analyses. The output of this initial step ([Tutorial](Tutorial-SIR2-Trajectory)) is an XML `PopModelODE` specification that, when plugged to a `TrajectoryOutput` object, generates a csv file with the trajectory time-series. 
 
