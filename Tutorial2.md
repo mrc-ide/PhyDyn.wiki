@@ -1,6 +1,14 @@
 # XML Generation: Calculating a structured tree likelihood
 
-The goal of these tutorials is to introduce, step-by-step, PhyDyn's (BEAST2) components, analyses and tools. The tutorial sequence also suggests a work-flow, which starts with the definition and execution (test) of the population model; the final output of this initial step ([Tutorial](Tutorial-SIR2-Trajectory)) is an XML `PopModelODE` specification that, when plugged to a `TrajectoryOutput` object, generates a trajectory time-series. The next step is to introduce phylogenetic trees and compute their likelihood with respect to a population model trajectory using the `STreeLikelihoodODE` class.
+The goal of these tutorials is to introduce, step-by-step, PhyDyn's (BEAST2) components, analyses and tools. The tutorial sequence also suggests a work-flow. The first step of this work-flow consists on the definition and execution (test) of the population model we are planning to use in our analyses. The final output of this initial step ([Tutorial](Tutorial-SIR2-Trajectory)) is an XML `PopModelODE` specification that, when plugged to a `TrajectoryOutput` object, generates a csv file with the trajectory time-series. 
+
+In this tutorial we show how to use our XML generator to create a PhyDyn `STreeLikelihoodODE` XML object. An `STreeLikelihoodODE` object is used to compute the likelihood of a given phylogenetic tree with respect to a population model trajectory. It needs the following input:
+* A population model (`PopModelODE` ) object. We use the `two-deme` defined in the previous tutorial.
+* A phylogenetic tree. Our example uses a `TreeParser` object associated to a Newick string.
+* A `TaxonSet` used to link the tree's nodes to data (TraitSet).
+* A Type trait and a Date Trait (optional).
+
+In this tutorial we introduce phylogenetic trees.
 
 ## Simulation: Phylogenetic trees for our two-deme SIR model
 
