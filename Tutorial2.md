@@ -1,15 +1,28 @@
 # XML Generation: Calculating a structured tree likelihood
 
+Tutorial objectives:
+* Show how to use PhyDyn's XML generator to create and test a PhyDyn `STreeLikelihoodODE` XML object
+* Describe the basics of `STreeLikelihoodODE`.
+
 The goal of these tutorials is to introduce, step-by-step, PhyDyn's (BEAST2) components, analyses and tools. The tutorial sequence also suggests a work-flow. The first step of this work-flow consists on the definition and execution (test) of the population model we are planning to use in our analyses. The output of this initial step ([Tutorial](Tutorial-SIR2-Trajectory)) is an XML `PopModelODE` specification that, when plugged to a `TrajectoryOutput` object, generates a csv file with the trajectory time-series. 
 
-In this tutorial we show how to use PhyDYn's XML generator to create and test a PhyDyn `STreeLikelihoodODE` XML object. A `STreeLikelihoodODE` object is a BEAST `CalculationNode` that  computes the likelihood of a given phylogenetic tree with respect to a population model trajectory. In the previous tutorial, we defined the `two-deme` PhyDyn population model by working directly on an XML file. This is the recommended way of defining PhyDyn models i.e. to use a text editor to create and modify a BEAST/PhyDyn XML file. However, XML editing becomes a challenging and time-consuming task for even simple BEAST/PhyDyn analyses. For example, a `STreeLikelihoodODE` object requires the following components:
-* A population model (`PopModelODE` ) object. We use the `two-deme` defined in the previous tutorial.
+In this tutorial we show how to use PhyDyn's XML generator to create and test a PhyDyn `STreeLikelihoodODE` XML object. A `STreeLikelihoodODE` object is a PhyDyn/BEAST `CalculationNode` that  computes the likelihood of a given phylogenetic tree with respect to a population model trajectory. In the previous tutorial, we defined the `two-deme` PhyDyn population model by working directly on an XML file. This is the recommended way of defining PhyDyn models i.e. to use a text editor to create and modify a BEAST/PhyDyn XML file. However, XML editing becomes a challenging and time-consuming task for even simple BEAST/PhyDyn analyses. For example, a `STreeLikelihoodODE` object requires the following components:
+* A population model (`PopModelODE`) object. 
 * A phylogenetic tree. Our example uses a `TreeParser` object associated to a Newick string.
 * A `TaxonSet` used to link the tree's nodes to data (TraitSet).
 * A Type trait and a Date Trait (optional).
 
+In order to facilitate this task, BEAST2 is complemented by Beauti, an XML generation tool. Similarly, PhyDyn comes equipped with `XMLGenerator`, a runnable XML object that generates basic PhyDyn analyses. This tutorial deals with the simplest of `XMLGenerator`'s outputs: an XML file with a `STreeLikelihoodODE` and `LikelihoodOut` components. The `STreeLikelihoodODE` component is built from the following input:
+* A `PopModelODE` model - we use the `two-deme` defined in the previous tutorial.
+* A Newick tree file.
+The `LikelihoodOut` runnable component is basically a wrapper that prints the log-likelohood computed by the `STreeLikelihoodODE` object.
+
+
+PhyDyn's `XMLGenerator` runnable object generates an XML file with 
 
 In this tutorial we introduce phylogenetic trees.
+
+
 
 ## Simulation: Phylogenetic trees for our two-deme SIR model
 
