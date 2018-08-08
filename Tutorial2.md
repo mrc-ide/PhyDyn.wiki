@@ -17,13 +17,8 @@ In this tutorial we show how to use PhyDyn's XML generator to create and test a 
 In order to facilitate this task, BEAST2 is complemented by Beauti, an XML generation tool. Similarly, PhyDyn comes equipped with `XMLGenerator`, a runnable XML object that generates basic PhyDyn analyses. This tutorial deals with the simplest of `XMLGenerator`'s outputs: an XML file with a `STreeLikelihoodODE` and `LikelihoodOut` components. The `STreeLikelihoodODE` component is built from the following input:
 * A `PopModelODE` model - we use the `two-deme` defined in the previous tutorial.
 * A Newick tree file.
+
 The `LikelihoodOut` runnable component is basically a wrapper that prints the log-likelohood computed by the `STreeLikelihoodODE` object.
-
-
-PhyDyn's `XMLGenerator` runnable object generates an XML file with 
-
-In this tutorial we introduce phylogenetic trees.
-
 
 
 ## Simulation: Phylogenetic trees for our two-deme SIR model
