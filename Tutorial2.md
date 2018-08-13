@@ -65,7 +65,7 @@ with
 The parameters above instruct `XMLGenerator` to generate the XML file `sir2Likelihood.xml` made of the `STreeLikelihoodODE`  and `LikelihoodOut` components (`xmlType="likelihood"`) with information extracted from the `twodeme` population model and the Newick phylogenetic tree stored in `sir2Master.nwk`. Furthermore, 
 *  `adjustTipHeights="true"` fixes branch lengths so all tip-to-root distances are the same. It only makes sense if the tree is intended to be isochronous, that is, if all tips are supposed to be sampled at the same time.
 * `createTypeTrait="false"` tells PhyDyn to extract deme information directly from tree node annotations  e.g. `96_I0` corresponds to deme `I0`.
-*` createDateTrait="false"` generates a tree without a Data Trait. If the tree is not dated, PhyDyn dates the most recent tip to the value of `t0` or, if missing, to the height of the tree (max root to tip distance).
+* `createDateTrait="false"` generates a tree without a Data Trait. If the tree is not dated, PhyDyn dates the most recent tip to the value of `t0` or, if missing, to the height of the tree (max root to tip distance).
 
 Execute the file by running BEAST2/PhyDyn:
 ```
@@ -98,6 +98,6 @@ Let's pause for a moment to take a look at the generated XML (`sir2Likelihood.xm
  ```xml
       <run spec='LikelihoodOut' stlikelihood='@stlh' />
 ```
-As we mentioned above, the `LikelihoodOut` component is essentially a wrapper (runnable) component used to extract and print the log-likelihood computed by `StreeLikelihoodODE`. `LikelihoodOut` does not take part of proper PhyDyn/BEAST analyses but  it's useful at this stage of the analysis design process i.e. when testing our population model in combination with phylogenetic trees, and the corresponding BEAST components such as Taxa and Traits. It also helps to catch syntactical errors when creating/editing the XMLs "by hand".
+As we mentioned above, the `LikelihoodOut` component is essentially a wrapper, a runnable component used to extract and print the log-likelihood computed by `StreeLikelihoodODE`. `LikelihoodOut` does not take part of proper PhyDyn/BEAST analyses but  it's useful at this stage of the analysis design process i.e. when testing our population model in combination with phylogenetic trees, and the corresponding BEAST components such as Taxa and Traits. It also helps to catch syntactical errors when creating/editing the XMLs "by hand".
 
 This is simplest STreeLikelihoodODE setup: no date or type traits. 
