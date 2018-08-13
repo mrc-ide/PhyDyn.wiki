@@ -104,7 +104,9 @@ As we mentioned above, the `LikelihoodOut` component is essentially a wrapper, a
 
 The XML file generated above encodes the simplest STreeLikelihoodODE: likelihood and tree components do not point to any date or type traits. In this example, a type trait is not needed because tip annotations can be used to extract deme information. In the absence of a date trait, PhyDyn uses the value of `t1` to date the most recent tip i.e. tips with zero height.
 
-**Modify t1**: The current value of `t1` is 20. This value gives us a log-likelihood of -1128.9024. Start your file editor with `sir2Likelihood.xml` and change the value of `t1` to 15. Run the analysis:
+**Modify t1**: The current value of `t1` is 20; this gives us a log-likelihood of -1128.9024. Given that the tips of our example tree  were sampled at time 20, and that we are using the same rate parameters as the MASTER model used to generate the tree, we should expect that the maximum likelihood tree (when varying t1 only) corresponds to `t1=20`. We could check this by trying different values of `t1`.
+
+* Start your file editor with `sir2Likelihood.xml` and change the value of `t1` to 15. Run the analysis:
 ```
 > beast sir2Likelihood.xml
 File: sir2Likelihood.xml seed: 127 threads: 1
@@ -113,7 +115,7 @@ model-name = twodeme;
 Structured tree likelihood
 logP=-23652.606191513267
 ```
-
+If you do the same for evenly spaced values of t1 between 15 and 26, you will get the following table:
  <table style="width:100%">
   <tr>
     <th>t1</th>
@@ -145,4 +147,4 @@ logP=-23652.606191513267
   </tr>
 </table> 
 
-
+For this particular set of times, `t1=20` returns the maximum log-likelihood value. (note: The actual max-lh does not actually correspond to t1=20 but to a value in the interval [19,21]).
