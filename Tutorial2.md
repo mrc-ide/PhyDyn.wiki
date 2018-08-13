@@ -113,7 +113,7 @@ model-name = twodeme;
 Structured tree likelihood
 logP=-23652.606191513267
 ```
-``
+
  <table style="width:100%">
   <tr>
     <th>t1</th>
@@ -122,23 +122,27 @@ logP=-23652.606191513267
     <th>LogLh</th>
     <th>t1</th>
     <th>LogLh</th>
+    <th>t1</th>
+    <th>LogLh</th>
   </tr>
   <tr>
-    <td>15</td>
-    <td>23652.60</td>
-    <td>19</td>
-    <td>1133.24</td>
-    <td>23</td>
-    <td>1164.87</td>
+    <td>15</td> <td>23652.60</td>
+    <td>16</td> <td>10723.26</td>
+    <td>17</td> <td>1582.01</td>
+    <td>18</td> <td>1147.70</td>
   </tr>
   <tr>
-    <td>16</td>
-    <td>10723.26</td>
-    <td>20</td>
-    <td>1128.90</td>
-    <td>24</td>
-    <td>1185.94</td>
+    <td>19</td> <td>1133.24</td>   
+    <td>20</td> <td>1128.90</td>
+    <td>21</td> <td>1133.96</td>
+    <td>22</td> <td>1146.72</td>
+  </tr>
+  <tr>
+    <td>23</td> <td>1164.87</td>
+    <td>24</td> <td>1185.94</td>
+    <td>25</td> <td>1208.07</td>
+    <td>26</td> <td>1229.70</td>
   </tr>
 </table> 
-``
+
 
