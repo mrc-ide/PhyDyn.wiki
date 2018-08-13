@@ -179,9 +179,13 @@ model-name = twodeme;
 Output sent to XML file: sir2LikelihoodTraits.xml
 ```
 The generated file `sir2LikelihoodTraits.xml` has the following additional components:
-* A Date Trait mapping each tip/taxon to 20.
+* A Date Trait mapping each tip/taxon to 20. The values/dates reflect the value of `t1`.
 ```
 <traits spec="TraitSet" id="twodeme-dates" traitname="date" taxa="@twodeme-taxa">
 1_I1=20.0,2_I1=20.0,3_I1=20.0,4_I1=20.0 ...
+```xml
+* A Type trait mapping each taxa to a deme name:
+```xml
+<traits spec="TraitSet" id='twodeme-types' traitname='Types' taxa="@twodeme-taxa">
+1_I1=I1,2_I1=I1,3_I1=I1,4_I1=I1,5_I1=I1,6_I1=I1,7_I1=I1,8_I1=I1,9_I0=I0,...
 ```
-The dates above reflect the value of `t1`.
