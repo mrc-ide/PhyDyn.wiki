@@ -189,3 +189,29 @@ The generated file `sir2LikelihoodTraits.xml` has the following additional compo
 <traits spec="TraitSet" id='twodeme-types' traitname='Types' taxa="@twodeme-taxa">
 1_I1=I1,2_I1=I1,3_I1=I1,4_I1=I1,5_I1=I1,6_I1=I1,7_I1=I1,8_I1=I1,9_I0=I0,...
 ```
+* A dated tree. The previous `TreeParser` object with the extra component:
+```xml
+ <trait idref='twodeme-dates'/>
+```
+* The `STreeLikelihoodODE` object now uses the new Type Trait to identify the demes associated to taxa/tip:
+```xml
+<distribution spec="STreeLikelihoodODE" id="stlh" ....  typeTrait='@twodeme-types ... />
+```
+We expect to get the same log-likelihood back:
+```
+> beast sir2LikelihoodTraits.xml
+File: sir2LikelihoodTraits.xml seed: 127 threads: 1
+<trait-information>
+<model-information>
+Structured tree likelihood
+logP=-1128.9024696310003
+```
+
+Let's now generate `sir2LikelihoodTraits.xml` using the same values of t1 as  the ones used in the previous section.
+* Edit `sir2Generate.xml` so that `t1="15"`.
+* Run BEAST with `sir2Generate.xml`. The new `sir2LikelihoodTraits.xml` file should have a date trait with all dates set to 15. Check.
+* Run BEAST with `sir2LikelihoodTraits.xml`. Check that the returned log-likelihod is -23652.606. This is the same loglh we obtained in the previous section.
+* Remove `t1` from `sir2Generate.xml`. Run BEAST on `sir2Generate.xml`.
+* The new `sir2LikelihoodTraits.xml` file should have  a date trait with all dates set to the tree's height i.e. 
+
+We expect to see the same likelihood values if we generate `sir2LikelihoodTraits.xml` using the same values of t1 as  the ones used in the previous section.
