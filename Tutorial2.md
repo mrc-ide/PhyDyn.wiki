@@ -116,19 +116,28 @@ logP=-23652.606191513267
 ``
  <table style="width:100%">
   <tr>
-    <th>Firstname</th>
-    <th>Lastname</th>
-    <th>Age</th>
+    <th>t1</th>
+    <th>LogLh</th>
+    <th>t1</th>
+    <th>LogLh</th>
+    <th>t1</th>
+    <th>LogLh</th>
   </tr>
   <tr>
-    <td>Jill</td>
-    <td>Smith</td>
-    <td>50</td>
+    <td>15</td>
+    <td>23652.60</td>
+    <td>19</td>
+    <td>1133.24</td>
+    <td>23</td>
+    <td>1164.87</td>
   </tr>
   <tr>
-    <td>Eve</td>
-    <td>Jackson</td>
-    <td>94</td>
+    <td>16</td>
+    <td>10723.26</td>
+    <td>20</td>
+    <td>1128.90</td>
+    <td>24</td>
+    <td>1185.94</td>
   </tr>
 </table> 
 ``
