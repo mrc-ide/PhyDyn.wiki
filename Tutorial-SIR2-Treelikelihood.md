@@ -87,7 +87,7 @@ You should have a new file, `sir2Likelihood.xml` (as indicated by the `outputFil
 File: sir2Likelihood.xml seed: 127 threads: 1
 model-name = twodeme;
 .... model definition
-logP=-1128.9024695637336
+logP=-1138.0153050879976
 ```
 Let's pause for a moment to take a look at the generated XML (`sir2Likelihood.xml`). We can identify the following components:
 * `id="twodeme-tree"`: A Tree XML element (spec `TreeParser`) with the contents of the Newick input tree file `sirMaster.nwk` verbatim.
