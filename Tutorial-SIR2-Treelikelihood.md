@@ -185,17 +185,13 @@ The generated file `sir2LikelihoodTraits.xml` has the following additional compo
 ```
 * A Type trait mapping each taxa to a deme name:
 ```xml
-<trait id="twodeme.types" spec="beast.evolution.tree.TraitSet" taxa="@twodeme.taxa" traitname="type-trait">
-value="1_I1=I1,2_I1=I1,3_I1=I1,4_I1=I1,5_I1=I1,6_I1=I1,7_I1=I1,8_I1=I1,9_I0=I0,..."
+<trait id="twodeme.types" spec="beast.evolution.tree.TraitSet" 
+  taxa="@twodeme.taxa" traitname="type-trait">
+  value="1_I1=I1,2_I1=I1,3_I1=I1,4_I1=I1,5_I1=I1,6_I1=I1,7_I1=I1,8_I1=I1,9_I0=I0,..."
 ```
-* A dated tree. The previous `TreeParser` object with the extra component:
-```xml
- <trait idref='twodeme-dates'/>
-```
-* The `STreeLikelihoodODE` object now uses the new Type Trait to identify the demes associated to taxa/tip:
-```xml
-<distribution spec="STreeLikelihoodODE" id="stlh" ....  typeTrait='@twodeme-types ... />
-```
+* A dated tree. The previous `TreeParser` object with the extra twodeme.dates component
+* The `STreeLikelihoodODE` object now uses the new Type Trait (twodeme.types) to identify the demes associated to taxa/tip:
+
 We expect to get the same log-likelihood back:
 ```
 > beast sir2LikelihoodTraits.xml
@@ -203,13 +199,13 @@ File: sir2LikelihoodTraits.xml seed: 127 threads: 1
 <trait-information>
 <model-information>
 Structured tree likelihood
-logP=-1128.9024696310003
+logP=-1138.0153050879976
 ```
 
 Let's now generate `sir2LikelihoodTraits.xml` using the same values of t1 as  the ones used in the previous section.
 * Edit `sir2Generate.xml` so that `t1="15"`.
 * Run BEAST with `sir2Generate.xml`. The new `sir2LikelihoodTraits.xml` file should have a date trait with all dates set to 15. Check.
-* Run BEAST with `sir2LikelihoodTraits.xml`. Check that the returned log-likelihod is -23652.606. This is the same loglh we obtained in the previous section.
+* Run BEAST with `sir2LikelihoodTraits.xml`. Check that the returned log-likelihod is -16727.9757. This is the same loglh we obtained in the previous section.
 
 <!--
 * Remove `t1` from `sir2Generate.xml`. Run BEAST on `sir2Generate.xml`.
