@@ -22,4 +22,4 @@ This Wiki provides information on PhyDyn's:
 <a name="volz12"></a>
 * [1] Volz EM, 2012, Complex population dynamics and the coalescent under neutrality, Genetics, Vol:190, ISSN:0016-6731, Pages:187-201.
 <a name="volzsiveroni"></a>
-* [2] Erik Volz and Igor Siveroni, 2018, Bayesian phylodynamic inference with complex models [[Preprint](https://www.biorxiv.org/content/early/2018/02/19/268052)].
+* [2] Erik Volz and Igor Siveroni, 2018, Bayesian phylodynamic inference with complex models [[PLOS](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1006546)]. PLOS COMPUTATIONAL BIOLOGY, Vol: 14, ISSN: 1553-7358 
