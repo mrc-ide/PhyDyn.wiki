@@ -73,7 +73,6 @@ Execute the file by running BEAST2/PhyDyn:
 File: sir2Generate.xml seed: 127 threads: 1
 Generating Likelihood test xml
 output xml file = sir2Likelihood.xml
---- tree file: sir2Master.nwk
 root height: 13.225650562640002
 num tips = 200
 -- Population model
@@ -90,13 +89,13 @@ model-name = twodeme;
 logP=-1138.0153050879976
 ```
 Let's pause for a moment to take a look at the generated XML (`sir2Likelihood.xml`). We can identify the following components:
-* `id="twodeme-tree"`: A Tree XML element (spec `TreeParser`) with the contents of the Newick input tree file `sirMaster.nwk` verbatim.
-* `id="twodeme-data"`: A `TaxonSet` element with taxa ids extracted from the annotated tree tips.
+* `id="twodeme.t"`: A Tree XML element (spec `TreeParser`) with the contents of the Newick input tree file `sirMaster.nwk` verbatim.
+* `id="twodeme.taxa"`: A `TaxonSet` element with taxa ids extracted from the annotated tree tips.
 * `id="twodeme"`:The population model specification (`PopModelODE`) included in the original file.
-* `id="stlh"`: A `StreeLikelihoodODE` object with default parameters, and references to the TreeParser and PopModelODE objects.
+* `id="twodeme.stlh"`: A `StreeLikelihoodODE` object with default parameters, and references to the TreeParser and PopModelODE objects.
 * A `LikelihoodOut` XML element pointing to the likelihood element `stlh`:
  ```xml
-      <run spec='LikelihoodOut' stlikelihood='@stlh' />
+      <run id="twodeme.stlhout" spec="phydyn.run.LikelihoodOut" />
 ```
 As we mentioned above, the `LikelihoodOut` component is essentially a wrapper, a runnable component used to extract and print the log-likelihood computed by `StreeLikelihoodODE`. `LikelihoodOut` does not take part of proper PhyDyn/BEAST analyses but  it's useful at this stage of the analysis design process i.e. when testing our population model in combination with phylogenetic trees, and the corresponding BEAST components such as Taxa and Traits. It also helps to catch syntactical errors when creating/editing the XMLs "by hand".
 
@@ -104,7 +103,7 @@ As we mentioned above, the `LikelihoodOut` component is essentially a wrapper, a
 
 The XML file generated above encodes the simplest STreeLikelihoodODE: likelihood and tree components do not point to any date or type traits. In this example, a type trait is not needed because tip annotations can be used to extract deme information. In the absence of a date trait, PhyDyn uses the value of `t1` to date the most recent tip i.e. tips with zero height.
 
-**Modify t1**: The current value of `t1` is 20; this gives us a log-likelihood of -1128.9024. Given that the tips of our example tree  were sampled at time 20, and that we are using the same rate parameters as the MASTER model used to generate the tree, we should expect that the maximum likelihood tree (when varying t1 only) corresponds to `t1=20`. We could check this by trying different values of `t1`.
+**Modify t1**: The current value of `t1` is 20; this gives us a log-likelihood of -1138.0153 . Given that the tips of our example tree  were sampled at time 20, and that we are using the same rate parameters as the MASTER model used to generate the tree, we should expect that the value of t1 that maximises the likelihood should be around 20. We could check this by trying different values of `t1`.
 
 * Start your file editor with `sir2Likelihood.xml` and change the value of `t1` to 15. Run the analysis:
 ```
@@ -113,7 +112,7 @@ File: sir2Likelihood.xml seed: 127 threads: 1
 model-name = twodeme;
 ... <model-definitions>
 Structured tree likelihood
-logP=-23652.606191513267
+logP=-16727.9757
 ```
 If you do the same for values of t1 between 15 and 26 (space 1), you will get the following table:
  <table style="width:100%">
@@ -128,31 +127,31 @@ If you do the same for values of t1 between 15 and 26 (space 1), you will get th
     <th>LogLh</th>
   </tr>
   <tr>
-    <td>15</td> <td>23652.60</td>
-    <td>16</td> <td>10723.26</td>
-    <td>17</td> <td>1582.01</td>
-    <td>18</td> <td>1147.70</td>
+    <td>15</td> <td> -16727.97 </td>
+    <td>16</td> <td> -7865.60  </td>
+    <td>17</td> <td> -1413.93  </td>
+    <td>18</td> <td>  -1136.62 </td>
   </tr>
   <tr>
-    <td>19</td> <td>1133.24</td>   
-    <td>20</td> <td>1128.90</td>
-    <td>21</td> <td>1133.96</td>
-    <td>22</td> <td>1146.72</td>
+    <td>19</td> <td> -1133.79 </td>   
+    <td>20</td> <td> -1138.01 </td>
+    <td>21</td> <td> -1148.75 </td>
+    <td>22</td> <td> -1165.00 </td>
   </tr>
   <tr>
-    <td>23</td> <td>1164.87</td>
-    <td>24</td> <td>1185.94</td>
-    <td>25</td> <td>1208.07</td>
-    <td>26</td> <td>1229.70</td>
+    <td>23</td> <td>  -1185.21 </td>
+    <td>24</td> <td>  -1207.52 </td>
+    <td>25</td> <td> -1230.46  </td>
+    <td>26</td> <td>  -1252.72 </td>
   </tr>
 </table> 
 
 The likelihood values behave as expected.
-For this particular set of times, the maximum log-likelihood value corresponds to `t1=20`. Proper likelihood maximisation will probably throw a value of t1 different than 20 but, definitely, in the interval [19,21].
+For this particular set of times, the maximum log-likelihood value corresponds to `t1=19`. Proper likelihood maximisation will probably throw a value of t1 different than 20 but, definitely, in the interval [18,21].
 
 ** Removing t1** If we remove t1 from our population model, and in the absence of dating information (DateTrait), PhyDyn will date the most recent tip with the height of the root. We can verify this. Open `sir2Likelihood.xml` in a text editor and:
 
-* Remove t1 from the trajectory parameters component. Run BEAST with `sir2Likelihood.xml` as input. The returned log-likelihood is -47828.7195.
+* Remove t1 from the trajectory parameters component. Run BEAST with `sir2Likelihood.xml` as input. The returned log-likelihood is  -32660.4176  .
 * The height of the tree is 13.225650562640002. Re-introduce t1 to the trajectory parameters with the height of the tree as value `t1="13.225650562640002"`. The returned log-likelihood should be the same as the previous value.
 
 ## Introducing Date and Type Traits
@@ -181,13 +180,13 @@ Output sent to XML file: sir2LikelihoodTraits.xml
 The generated file `sir2LikelihoodTraits.xml` has the following additional components:
 * A Date Trait mapping each tip/taxon to 20. The values/dates reflect the value of `t1`.
 ```xml
-<traits spec="TraitSet" id="twodeme-dates" traitname="date" taxa="@twodeme-taxa">
-1_I1=20.0,2_I1=20.0,3_I1=20.0,4_I1=20.0 ...
+<trait  id="twodeme.dates" spec="beast.evolution.tree.TraitSet" traitname="date"
+   value="1_I1=20.0,2_I1=20.0,3_I1=20.0,4_I1=20.0 ..."
 ```
 * A Type trait mapping each taxa to a deme name:
 ```xml
-<traits spec="TraitSet" id='twodeme-types' traitname='Types' taxa="@twodeme-taxa">
-1_I1=I1,2_I1=I1,3_I1=I1,4_I1=I1,5_I1=I1,6_I1=I1,7_I1=I1,8_I1=I1,9_I0=I0,...
+<trait id="twodeme.types" spec="beast.evolution.tree.TraitSet" taxa="@twodeme.taxa" traitname="type-trait">
+value="1_I1=I1,2_I1=I1,3_I1=I1,4_I1=I1,5_I1=I1,6_I1=I1,7_I1=I1,8_I1=I1,9_I0=I0,..."
 ```
 * A dated tree. The previous `TreeParser` object with the extra component:
 ```xml
