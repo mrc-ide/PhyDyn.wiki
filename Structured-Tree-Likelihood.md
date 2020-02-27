@@ -4,7 +4,7 @@ The STreeLikelihoodODE class calculates the log-likelihood of a genealogy given 
 ````xml
 <distribution spec='STreeLikelihoodODE' id = 'stlikelihood'
       useStateName='true' popmodel='@sirmodel'             	 
-      solvePL='true' method='classicrk' stepSize='0.01'>                
+      equations='PL' method='classicrk' stepSize='0.01'>                
       <treeIntervals spec="STreeIntervals" tree='@tree'> </treeIntervals>                
 </distribution>
 ````
