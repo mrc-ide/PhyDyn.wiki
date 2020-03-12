@@ -40,7 +40,7 @@ BEAST generates default priors for the site and clock model parameters. The anal
 
 ## The PhyDyn tree prior: STreeLikelihoodODE
 
-Phydyn's likelihood function is normally used as a tree prior in BEAST analyses. The current tree prior is Yule_Model.
+Phydyn's likelihood function is normally used as a tree prior in BEAST analyses. The current tree prior is Yule_Model. We need to change this:
 
 - Select Phydyn_SEIR from the drop-down menu (it should be there! otherwise v1.3.6 is not installed)
 
