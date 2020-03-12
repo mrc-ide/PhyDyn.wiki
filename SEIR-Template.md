@@ -34,7 +34,7 @@ BEAST starts the analysis with a random tree. The default population size used i
 
 ## Priors
 
-BEAST generates default priors from the site and clock model parameters. The analysis uses a different starting value (already changed) and prior for clock rate. We need to change the clock rate prior to Uniform[0.0007, 0.003].
+BEAST generates default priors for the site and clock model parameters. The analysis uses a different starting value (already changed) and prior for clock rate. We need to change the clock rate prior to Uniform[0.0007, 0.003].
 -  Select clockRate.c:<xxx>. A panel showing the current prior, Uniform[0,Infinity], will appear below.
 - Change lower to 0.0007 and upper to 0.003.
 
