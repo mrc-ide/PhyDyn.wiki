@@ -34,5 +34,24 @@ BEAST starts the analysis with a random tree. The default population size used i
 
 ## Priors
 
+BEAST generates default priors from the site and clock model parameters. The analysis uses a different starting value (already changed) and prior for clock rate. We need to change the clock rate prior to Uniform[0.0007, 0.003].
+-  Select clockRate.c:<xxx>. A panel showing the current prior, Uniform[0,Infinity], will appear below.
+- Change lower to 0.0007 and upper to 0.003.
+
 ## The PhyDyn tree prior: STreeLikelihoodODE
+
+Phydyn's likelihood function is normally used as a tree prior in BEAST analyses. The current tree prior is Yule_Model.
+
+- Select Phydyn_SEIR from the drop-down menu (it should be there! otherwise v1.3.6 is not installed)
+
+Priors from E, S, b, exog,exogGrowthRate and importRate will automaticaly be added. These are the model parameters current sampled. 
+
+You can inspect and edit Phydyn's parameter values by clicking on the Tree.t:<xxx>. The population model (SEIR) can be accessed by selecting the pencil next to popmodel. If you select popmodel->model_parameters you will see the list of all the parameters used by the SEIR model; popmodel->PopParams will give you access to the deme and non-deme parameters (initial values at t0) and t0. If, for example, you click on seir.b.pv.t:<xxx> you will see that b's value is 25.0 and that it is a parameter being sampled by the analysis (the estimate checkbox is selected). You can add/remove parameters from the mcmc state by selecting/unselecting  the estimate box - Beauti will automatically add/remove the corresponding priors and operators.
+
+## Generate XML
+
+Generate the XML with the File->Save_As option. You can always go back and edit the analysis specification by loading the XML file with the File->Load option (as long as the original xml was not modified drastically by hand). Operators can be accessed via the Operators_panel (View->Load).
+
+
+
 
