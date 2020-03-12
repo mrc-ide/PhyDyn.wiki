@@ -8,11 +8,15 @@ The following steps explain how to set the same parameters used in seir.xml.
 
 ## Sequences
 
+BEAST must be able to extract the dates from the sequence names. Phydyn needs every sequence name to by suffixed by '"<deme-name> (exog and Il in our example). I have the following format:
 <code>
 Guangdong/20SF201/2020_2020.06010928962_exog
 </code>
+- Import the sequence file with File->Import_Alignment option from the main menu.
+- Click on the Tip_Dates tab
 
-## Substitution and Clack model
+
+## Substitution and Clack model and select the Use_tip_dates checkbox.
 
 ## Starting tree
 
