@@ -12,7 +12,7 @@ BEAST must be able to extract the dates from the sequence names. Phydyn needs ev
 <code>
 Guangdong/20SF201/2020_2020.06010928962_exog
 </code>
-- Import the sequence file with File->Import_Alignment option from the main menu.
+- Import the sequence file with the File->Import_Alignment option from the main menu.
 - Click on the Tip_Dates tab and select the use_tip_dates check-box.
 - Click on the Auto-configure button and select the appropiate format to extract the date. In my case I used: Split on character '_' and take group 2.
 
