@@ -13,7 +13,7 @@ BEAST must be able to extract the dates from the sequence names. Phydyn needs ev
 Guangdong/20SF201/2020_2020.06010928962_exog
 </code>
 - Import the sequence file with File->Import_Alignment option from the main menu.
-- Click on the Tip_Dates tab
+- Click on the Tip_Dates tab and select the use_tip_dates check-box.
 
 
 ## Substitution and Clack model and select the Use_tip_dates checkbox.
