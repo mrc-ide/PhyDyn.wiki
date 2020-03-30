@@ -113,10 +113,10 @@ The text output has been defined such that it can be parsed back into their corr
 
 * Copy your `sir2Trajectory.xml` file to `sir2TrajectoryFinal.xml`. Open the new file in a text editor. Go to the `spec=PopModelODE` component and replace all the `<definition>` and `<matrixeq>` entries with:
 ```xml
-   <definitions spec='Definitions' > 
+   <definitions> 
   	k0 = beta0*S; k1 = beta1*S;
    </definitions> 
-   <matrixeqs spec="MatrixEquations">
+   <matrixeqs>
      F(I0,I0) = k0*I0;
      F(I1,I0) = k1*I1;
      G(I0,I1) = gamma0*I0;
