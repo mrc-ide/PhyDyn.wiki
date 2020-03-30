@@ -145,29 +145,29 @@ Boolean values are represented by (double) numbers. Boolean operators (not,and,o
 ### Model and Trajectory Parameters
 
 A population model is instantiated by providing initial values to the population variables (e.g. S,I1,I2) and assigning values to the free variables in the ODE expressions (e.g. rates beta1, beta2, gamma1, gamma2). 
-​
-The `ModelParameters` component maps identifier names (usually rates) to values:
+
+The `ModelParameters` component maps identifier names (usually rates) to a BEAST RealParameter. At its simplest, we have:
 ````xml
 <rates spec="ModelParameters" id='MPID'>       
- <param spec='ParamValue' names='IDENT ...' values='DOUBLE ...’></param>
+ <param spec='ParamValue' pname='IDENT' pvalue='DOUBLE’></param>
  ...
 </rates>
 ````
-It is possible to declare and define multiple parameters in a single entry:
+Note: It is no longer possible to declare and define multiple parameters in a single entry. Options `pname` and `pvalue` replace `names` and `values`, respectively (to be deprecated).
+
+If we are interested in sampling the parameter value, we need to link the `pvalue` to a BEASt RealParameter, using an idref:
 ````xml
-<param spec='ParamValue' names='beta1 beta2' values='0.001 0.0001’></param>
+<param spec='ParamValue' pname='gamma1'  pvalue='@migRate'></param>
 ````
-However, it's not possible to define multiple parameters if one of the values corresponds to a Beast parameter (an idref):
-````xml
-<param spec='ParamValue' names='gamma1'  values='@migRate'></param>
-````
+or by declaring the RealParameter inside `ParamValue`.
+
 Parameter values will remain constant during the execution of the population model dynamics.
 
-The main goal of the population model specification is to compute a population trajectory (Y values) and its associated F and G matrices (as a function of time). The population trajectory is calculated by solving a set of ODEs given a set of initial conditions. This information os provided by the `TrajectoryParameters` component:
+The main goal of the population model specification is to compute a population trajectory (Y values) and its associated F and G matrices (as a function of time). The population trajectory is calculated by solving a set of ODEs given a set of initial conditions. This information is provided by the `TrajectoryParameters` component:
 ````xml
 <popParams spec='TrajectoryParameters' id='TPID'  method="ODE_METHOD" 
    t0='DOUBLE_0' t1='DOUBLE_1' ...>
- <initialValue spec="ParamValue" names='IDENT ...'  values='DOUBLE ...' />        
+ <initialValue spec="ParamValue" pname='IDENT'  pvalue='DOUBLE' />        
  ...
 </popParmas>
 ````
@@ -194,14 +194,16 @@ The following completes the example above:
 
 ````xml
 <rates spec="ModelParameters" id='rates'>       
- <param spec='ParamValue' names='beta1 beta2' values='0.001 0.0001’></param>
+ <param spec='ParamValue' names='beta1' values='0.001’></param>
+ <param spec='ParamValue' names='beta2' values='0.0001’></param>
  <param spec='ParamValue' names='gamma1'  values='@migRate'></param>
  <param spec='ParamValue' names='gamma2'  values=‘0.1111'></param>
 </rates>
 <pop spec='TrajectoryParameters' id=“initialValues"  method="classicrk" integrationSteps="1001" 
       rTol="0.01" aTol="1.0e-4" order="3" t0="-0.1">
  <initialValue spec="ParamValue" names='I1'  values='@initI1' />        
- <initialValue spec="ParamValue" names='I2 S' values=‘1  999.0'/>
+ <initialValue spec="ParamValue" names='I2' values=‘1'/>
+ <initialValue spec="ParamValue" names='S' values=‘999.0'/>
 </pop>
 ````
 ​
