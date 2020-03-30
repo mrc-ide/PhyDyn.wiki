@@ -126,7 +126,7 @@ The text output has been defined such that it can be parsed back into their corr
    </matrixeqs>
 ```
 * Go the `final` parameter in the `TrajectoryOut` component and replace `sir2.csv` with `sir2Final.csv`. The resulting file should look like [this](https://github.com/mrc-ide/PhyDyn/blob/master/examples/SIR2/sir2TrajectoryFinal0.xml).
-* Save and run the file using BEAST2. The printed text version of the model should be the same as the one obtained from the previous run. The generated `sir2Final.csv` should be identical to `sir.csv`.
+* Save and run the file using BEAST2. The printed text version of the model should be the same as the one obtained from the previous run. The generated `sir2Final.csv` should be identical to `sir2.csv`.
 
 Generate a new plot with the `plotSIR2.R` script and compare your results.
 
