@@ -44,11 +44,11 @@ The population trajectory given as input runs from time of origin t0 (a mandator
 #### Equations and ODE Solvers (`equations` and `method` parameters)
 
 PhyDyn calculates state probabilities and tree log-likelihoods by solving a set of ODEs along tree intervals.
-The `equations` parameter (replaces `solvePL`) determines the type of equations to use. There are three options:
+The `equations` parameter (replaces `solvePL`, now deprecated) determines the type of equations to use. There are three options:
 
-* `equations=PL` (`solvePL=true`), which solves a set of m-by-n equations per tree interval, where m is the number of demes and n the number of extant lineages. Each equation reasons about the probability of lineages being in a particular state (deme) at any given time. This method - introduced in [[1](Home#volz12)] - is usually more precise but computationally expensive for large number of demes or lineages. It may  also require, for complex examples (stiff systems), fine-tuning with the solver parameters and methods. These equations correspond to a variation of the original model presented in [[1](Home#volz12)], denoted by _com12_ in [[2](Home#volzsiveroni)].
+* `equations=PL` (previously `solvePL=true`), which solves a set of m-by-n equations per tree interval, where m is the number of demes and n the number of extant lineages. Each equation reasons about the probability of lineages being in a particular state (deme) at any given time. This method - introduced in [[1](Home#volz12)] - is usually more precise but computationally expensive for large number of demes or lineages. It may  also require, for complex examples (stiff systems), fine-tuning with the solver parameters and methods. These equations correspond to a variation of the original model presented in [[1](Home#volz12)], denoted by _com12_ in [[2](Home#volzsiveroni)].
 
-* `equations=QL` (`solvePL=false`) correspond to an approximation on _comP_ that reduces the order of the number of equations to `n-by-n` per tree interval. Accuracy depends of the complexity of the population models. This set of equations correspond to the model denoted by _comQ_ in  [[2](Home#volzsiveroni)]. 
+* `equations=QL` (previously `solvePL=false`) correspond to an approximation on _comP_ that reduces the order of the number of equations to `n-by-n` per tree interval. Accuracy depends of the complexity of the population models. This set of equations correspond to the model denoted by _comQ_ in  [[2](Home#volzsiveroni)]. 
 
 * `equations=logQL` performs a logarithmic tranformation on _comQ_ such that the state probabilities _p_ik(t)_ are re-written as _u_ik(t) = log(p_ik(t)/(1-p_ik(t))_. The solution of the transformed ODEs is more precise (and stable) but take twice as long when compared to _comQ_. 
 
