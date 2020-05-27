@@ -2,6 +2,8 @@
 
 PhyDyn is equipped with two type of loggers, `TrajectoryLogger` and `STreeRootLogger`.
 
+## TrajectoryLogger
+
 The `TrajectoryLogger` records the population sizes of deme and non-demes along the population trajectories generated during an MCMC run. The number of points recorded per trajectory depends on the value of the `pointFrequency` parameter, and the number of points used to approximate the trajectory the PopModelODE solver. For example, the logger defined by:
 
 ````
@@ -12,6 +14,7 @@ The `TrajectoryLogger` records the population sizes of deme and non-demes along 
 
 will log every point in the trajectory - since the point frequency is one -  into file `model.traj`. A pointFrequency of 10, for example, would log points 0,9,19,29,..., plus the last-point. The logger produces a tab-separated table where each row corresponds to a time-point, which can be plotted by running the [plot_trajectory.R](https://github.com/mrc-ide/PhyDyn/blob/master/R/plot_trajectory.R) script.
 
+## STreeRootLogger
 
 The `STreeRootLogger` logs the state probabilities at the root of the trees sampled during an MCMC run. It is defined as follows:
 ````
