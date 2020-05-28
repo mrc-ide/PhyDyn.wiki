@@ -18,19 +18,33 @@ It is important to take into consideration the following:
 
 ## Population Structure
 
-Population structure is introduced by mapping tip nodes to deme names. This can be done by annotating the corresponding tree taxa ids with deme information or by introducing an extra type trait.
+Population structure is introduced by mapping tip nodes to deme names. This can be done by annotating with deme information the corresponding tree taxa ids associated to the tree node tips, or by introducing an extra type trait.
 
-### Extracting population structure from Taxa IDs.
+Deme names must correspond to demes defined in the population model used as input. If the flag `useStateName` is set to False, deme indices are used instead i.e. the order (starting from zero)  in which they appear in the model. The default is `useStateName='True'`.
 
-With the former, taxa ids must be suffixed with an underscore followed by the deme information. For example, a tree tip annotated with taxon
-````xml
-  "EBOV|G4973.1|KR105286|SLE|x|2014-08-12_I"  
-````
-will be associated to deme `I`. Deme names must correspond to demes defined in the population model used as input. If the flag `useStateName` is set to False, deme indices are used instead i.e. the order (starting from zero)  in which they appear in the model. The default is `useStateName='True'`.
 
 ### Type trait
 
 Deme information can also be introduced by adding a type trait, that is, a separate trait defined for the same taxon set mapping taxa to deme information: deme names or indices, depending on the value of the `useStateName` flag. This is done by including a `typeTrait` parameter.
+
+
+### Extracting population structure from Taxa IDs (`splitSymbol` and `splitIndex`).
+
+<b>Default:</b> 
+With this alternative, taxa ids must be suffixed with an underscore followed by the deme information. For example, a tree tip annotated with taxon
+````xml
+  "EBOV|G4973.1|KR105286|SLE|x|2014-08-12_I"  
+````
+will be associated to deme `I`.
+
+PhyDyn extracts annotated deme information from taxa by splitting taxa IDs using `splitSymbol` and accessing the deme name with `splitIndex`. A `splitIndex' value of 1 corresponds to the left-most substring of the splitted taxa ID whereas -1 corresponds to the last splitted substring. For example, given the following taxa ID
+````xml
+  "EBOV|G4973.1|KR105286|SLE|x|I|2014-08-12"  
+````
+and `splitSymbol = '_'`, the strings corresponding to `splitIndex` values 1,2,-2 and -1 are "EBOV", "G4973.1", "I" and "2014-08-12", respectively.
+
+
+
 
 ## Tree Dating
 
