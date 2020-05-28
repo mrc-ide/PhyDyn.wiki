@@ -18,11 +18,17 @@ It is important to take into consideration the following:
 
 ## Population Structure
 
-Population structure is introduced by mapping tip nodes to deme names. This can be done by annotating the corresponding tree taxa ids with deme information or by introducing an extra type trait. With the former, taxa ids must be suffixed with an underscore followed by the deme information. For example, a tree tip annotated with taxon
+Population structure is introduced by mapping tip nodes to deme names. This can be done by annotating the corresponding tree taxa ids with deme information or by introducing an extra type trait.
+
+### Extracting population structure from Taxa IDs.
+
+With the former, taxa ids must be suffixed with an underscore followed by the deme information. For example, a tree tip annotated with taxon
 ````xml
   "EBOV|G4973.1|KR105286|SLE|x|2014-08-12_I"  
 ````
 will be associated to deme `I`. Deme names must correspond to demes defined in the population model used as input. If the flag `useStateName` is set to False, deme indices are used instead i.e. the order (starting from zero)  in which they appear in the model. The default is `useStateName='True'`.
+
+### Type trait
 
 Deme information can also be introduced by adding a type trait, that is, a separate trait defined for the same taxon set mapping taxa to deme information: deme names or indices, depending on the value of the `useStateName` flag. This is done by including a `typeTrait` parameter.
 
@@ -34,9 +40,9 @@ Date information can be introduced via a Date trait or by extracting time inform
   * If `t1` is defined then the time of the most recent sample (tip) is set to the value of `t1`.
   * If `t1` is not defined then the time of the most recent sample (tip) is set to the height of the tree.
 
-## 't(root) < t0' and the 'forgiveT0' and 'Ne' parameters
+## 't(root) < t0': the 'forgiveT0' and 'Ne' parameters
 
-The population trajectory given as input runs from time of origin t0 (a mandatory parameter of PopModelODE) and t1, set by  the rules specified above. It is possible to be in a situation where the root of the tree precedes t0 e.g. if t0 is sampled. This means that part of the tree, from the root to t0, will have no population history associated to it. PhyDyn reacts to this situation depending on the values of two parameters, `forgiveT0` and `Ne`:
+The population trajectory given as input runs from time of origin t0 (a mandatory parameter of PopModelODE) to t1, set by  the rules specified above. It is possible to be in a situation where the root of the tree precedes t0 e.g. if t0 is sampled. This means that part of the tree, from the root to t0, will have no population history associated to it. PhyDyn reacts to this situation depending on the values of two parameters, `forgiveT0` and `Ne`:
 * If `forgiveT0` is true (default) then PhyDyn switches to the coalescent with constant population size to model the source population. The value of Ne is taken from the `Ne` parameter, with default n*(n-1)/2*lambda.
 * If `forgiveT0` is false, the log-likelihood is set to `-Inf`.
 
@@ -62,7 +68,7 @@ The user can choose from a range of ODE solvers:
 
 Fixed methods require a `stepSize` parameter. Adaptive methods use the `order`, `atol` and `rtol` parameters. The defaults are:
 * `method = 'classicrk' stepSize='0.01'`
-* For fixed methods: ` order='3' rTol='0.0001' aTol='0.00001' `
+* For adaptive methods methods: ` order='3' rTol='0.0001' aTol='0.00001' `
 
 
 ## Other arguments and functionality
