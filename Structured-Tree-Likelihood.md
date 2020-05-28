@@ -37,11 +37,11 @@ PhyDyn extracts annotated deme information from taxa by splitting taxa IDs using
 ````
 and `splitSymbol = '_'`, the strings corresponding to `splitIndex` values 1,2,-2 and -1 are "EBOV", "G4973.1", "I" and "2014-08-12", respectively.
 
-<b> Default</b>: The default PhyDyn behaviours corresponds to `splitSymbol= '_'` and `splitIndex='-1'`.' Thus, when using the default, taxa ids must be suffixed with an underscore followed by the deme information. For example, a tree tip annotated with taxon
+<b> Default</b>: The default PhyDyn behaviour corresponds to `splitSymbol= '_'` and `splitIndex='-1'`. Thus, when using the default, taxa ids must be suffixed with an underscore followed by the deme information. For example, a tree tip annotated with taxon
 ````xml
   "EBOV|G4973.1|KR105286|SLE|x|2014-08-12_I"
 ```  
-will be associated to deme I. Most examples presented in this Wiki follow the approach.
+will be associated to deme `I`. Most examples presented in this Wiki follow the approach.
 
 
 ## Tree Dating
