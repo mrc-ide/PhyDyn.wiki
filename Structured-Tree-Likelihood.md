@@ -18,18 +18,23 @@ It is important to take into consideration the following:
 
 ## Population Structure
 
-Population structure is introduced by mapping tip nodes to deme names. This can be done by annotating with deme information the corresponding tree taxa ids associated to the tree node tips, or by introducing an extra type trait.
+Population structure is introduced by mapping tip nodes (annotated with Taxa IDs) to deme names.
+This can be done by explicitly mapping taxa IDs to deme names via a Type Trait, or by annotating with deme information the corresponding tree taxa ids (taxon set) associated to the tree node tips.
 
-Deme names must correspond to demes defined in the population model used as input. If the flag `useStateName` is set to False, deme indices are used instead i.e. the order (starting from zero)  in which they appear in the model. The default is `useStateName='True'`.
+Deme names must correspond to demes defined in the population model used as input. Invalid deme names will raise an Exception and stop the program.
+
+<b> Note: </b> The use of the `useStateName` flag has been deprecated. PhyDyn will always look for deme names in type traits or taxa IDs - deme indices are no longer considered. PhyDyn will ignore the value of `useStateName`.
 
 
-### Type trait
+### Type trait (`typeTrait` argument)
 
-Deme information can also be introduced by adding a type trait, that is, a separate trait defined for the same taxon set mapping taxa to deme information: deme names or indices, depending on the value of the `useStateName` flag. This is done by including a `typeTrait` parameter.
+Deme information can also be introduced by adding a type trait, that is, a separate trait defined for the <b>same taxon set </b> mapping taxa to deme information (names). This is done by
+* including a `typeTrait` parameter including or referencing the Type Trait object.
+* adding the Type trait to the corresponding tree. A type trait must be 
 
 ### Extracting population structure from Taxa IDs (`splitSymbol` and `splitIndex`).
 
-PhyDyn extracts annotated deme information from taxa by splitting taxa IDs using the character `splitSymbol` and accessing the deme name with `splitIndex`. A `splitIndex' value of 1 corresponds to the left-most substring of the splitted taxa ID whereas -1 corresponds to the last splitted substring. For example, given the following taxa ID
+If no type trait is provided, PhyDyn extracts annotated deme information from taxa by splitting taxa IDs using the character `splitSymbol` and accessing the deme name with `splitIndex`. A `splitIndex' value of 1 corresponds to the left-most substring of the splitted taxa ID whereas -1 corresponds to the last splitted substring. For example, given the following taxa ID
 
 ````xml
   "EBOV|G4973.1|KR105286|SLE|x|I|2014-08-12"  
