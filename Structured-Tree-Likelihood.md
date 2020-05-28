@@ -30,20 +30,18 @@ Deme information can also be introduced by adding a type trait, that is, a separ
 
 ### Extracting population structure from Taxa IDs (`splitSymbol` and `splitIndex`).
 
-<b>Default:</b> 
-With this alternative, taxa ids must be suffixed with an underscore followed by the deme information. For example, a tree tip annotated with taxon
-````xml
-  "EBOV|G4973.1|KR105286|SLE|x|2014-08-12_I"  
-````
-will be associated to deme `I`.
 
-PhyDyn extracts annotated deme information from taxa by splitting taxa IDs using `splitSymbol` and accessing the deme name with `splitIndex`. A `splitIndex' value of 1 corresponds to the left-most substring of the splitted taxa ID whereas -1 corresponds to the last splitted substring. For example, given the following taxa ID
+PhyDyn extracts annotated deme information from taxa by splitting taxa IDs using the character `splitSymbol` and accessing the deme name with `splitIndex`. A `splitIndex' value of 1 corresponds to the left-most substring of the splitted taxa ID whereas -1 corresponds to the last splitted substring. For example, given the following taxa ID
 ````xml
   "EBOV|G4973.1|KR105286|SLE|x|I|2014-08-12"  
 ````
 and `splitSymbol = '_'`, the strings corresponding to `splitIndex` values 1,2,-2 and -1 are "EBOV", "G4973.1", "I" and "2014-08-12", respectively.
 
-
+<b> Default</b>: The default PhyDyn behaviours corresponds to `splitSymbol= '_'` and `splitIndex='-1'`.' Thus, when using the default, taxa ids must be suffixed with an underscore followed by the deme information. For example, a tree tip annotated with taxon
+````xml
+  "EBOV|G4973.1|KR105286|SLE|x|2014-08-12_I"
+```  
+will be associated to deme I. Most examples presented in this Wiki follow the approach.
 
 
 ## Tree Dating
