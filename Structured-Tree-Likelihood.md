@@ -94,7 +94,18 @@ Fixed methods require a `stepSize` parameter. Adaptive methods use the `order`, 
 
 ## Other arguments and functionality
 
-### `minP`
+### Minimum state probability (`minP`)
 
-### Sampling from Prior
+PhyDyn computes the probability (state probabilities) of lineages being in a particular state (demes) along all points of the tree's intervals.
+Zero probability values, or values near to zero, may cause numeric problems (-Inf or NaN results) either due to numeric precision difficulties or model-related issues such as the shape of the birth and migration matrices for a particular point along the.
+
+PhyDyn prevents numerical errors of this kind by setting the minimum value of  state probabilities to the value of `minP`.
+The default value of `minP` is 0.01. 
+
+
+### Sampling from Prior: the `isConstantLh` flag.
+
+The `isConstantLh` instructs PhyDyn to skip the calculation of the STreeLikelihood and return 0 instead.
+This is useful if we want to compute the combined popmodel parameters likelihood solely from their pior distribution i.e.  effectively "sampling from Prior".
+
 
