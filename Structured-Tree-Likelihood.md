@@ -16,7 +16,7 @@ It is important to take into consideration the following:
 * How to date the tree.
 * Equation types and ODE solvers.
 
-#### Population Structure
+## Population Structure
 
 Population structure is introduced by mapping tip nodes to deme names. This can be done by annotating the corresponding tree taxa ids with deme information or by introducing an extra type trait. With the former, taxa ids must be suffixed with an underscore followed by the deme information. For example, a tree tip annotated with taxon
 ````xml
