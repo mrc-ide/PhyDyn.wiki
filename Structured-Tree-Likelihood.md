@@ -26,7 +26,7 @@ will be associated to deme `I`. Deme names must correspond to demes defined in t
 
 Deme information can also be introduced by adding a type trait, that is, a separate trait defined for the same taxon set mapping taxa to deme information: deme names or indices, depending on the value of the `useStateName` flag. This is done by including a `typeTrait` parameter.
 
-#### Tree Dating
+## Tree Dating
 
 Date information can be introduced via a Date trait or by extracting time information from the population model (trajectory parameters). The following must be taken into consideration:
 * If the tree has a Date trait then the date (time) information associated with the trait is used.
@@ -34,14 +34,14 @@ Date information can be introduced via a Date trait or by extracting time inform
   * If `t1` is defined then the time of the most recent sample (tip) is set to the value of `t1`.
   * If `t1` is not defined then the time of the most recent sample (tip) is set to the height of the tree.
 
-#### The 'forgiveT0' and 'Ne' parameters
+## 't(root) < t0' and the 'forgiveT0' and 'Ne' parameters
 
 The population trajectory given as input runs from time of origin t0 (a mandatory parameter of PopModelODE) and t1, set by  the rules specified above. It is possible to be in a situation where the root of the tree precedes t0 e.g. if t0 is sampled. This means that part of the tree, from the root to t0, will have no population history associated to it. PhyDyn reacts to this situation depending on the values of two parameters, `forgiveT0` and `Ne`:
 * If `forgiveT0` is true (default) then PhyDyn switches to the coalescent with constant population size to model the source population. The value of Ne is taken from the `Ne` parameter, with default n*(n-1)/2*lambda.
 * If `forgiveT0` is false, the log-likelihood is set to `-Inf`.
 
 
-#### Equations and ODE Solvers (`equations` and `method` parameters)
+## Equations and ODE Solvers (`equations` and `method` parameters)
 
 PhyDyn calculates state probabilities and tree log-likelihoods by solving a set of ODEs along tree intervals.
 The `equations` parameter (replaces `solvePL`, now deprecated) determines the type of equations to use. There are three options:
@@ -64,4 +64,10 @@ Fixed methods require a `stepSize` parameter. Adaptive methods use the `order`, 
 * `method = 'classicrk' stepSize='0.01'`
 * For fixed methods: ` order='3' rTol='0.0001' aTol='0.00001' `
 
+
+## Other arguments and functionality
+
+### `minP`
+
+### Sampling from Prior
 
