@@ -106,6 +106,6 @@ The default value of `minP` is 0.01.
 ### Sampling from Prior: the `isConstantLh` flag.
 
 The `isConstantLh` instructs PhyDyn to skip the calculation of the STreeLikelihood and return 0 instead.
-This is useful if we want to compute the combined popmodel parameters likelihood solely from their pior distribution i.e.  effectively "sampling from Prior".
+This is useful if we want to compute the combined popmodel parameters likelihood solely from their pior distributions i.e.  effectively "sampling from priors".
 
 
