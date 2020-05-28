@@ -13,9 +13,6 @@ Given a trajectory with n points [1,..,n], where point 1 corresponds to inital t
 Syntax:<br>
 `<logrates>` ::= `<matrix-rate>*` | `all` <br>
 `<matrix-rate>` ::=  `F(<deme> , <deme>)` | `G(<deme>, <deme>)` | F | G <br>
-where `X`* denotes a space-separated sequence of `X`s, and
-- c c
-- z 
 
 
 The number of points recorded per trajectory depends on the value of the `pointFrequency` parameter, and the number of points used to approximate the trajectory the PopModelODE solver; the latter is specified by the `integrationSteps` argument in `TrajectoryParameters`. For example, the logger defined by:
@@ -28,18 +25,27 @@ The number of points recorded per trajectory depends on the value of the `pointF
 
 will log <b>every</b> point of the trajectory - since the point frequency is one -  into file `model.traj`. A pointFrequency of 10 combined with a popModel trajectory computed with 200 integration steps will log points 0,9,19,29,...,199 and 200, the last-point. The logger produces a tab-separated table where each row corresponds to a time-point, which can be plotted by running the [plot_trajectory.R](https://github.com/mrc-ide/PhyDyn/blob/master/R/plot_trajectory.R) script.
 
-The logger defined by:
+### Logging birth and migration rates
+
+We use the `logrates` argument to specify the birth and migration rates we want to log. We write:
+- `logrates = 'all'` to log all birth and migration rates.
+- `logrates = 'F'` to log all birth rates.
+- `logrates = 'G'` to log all migration rates.
+or use
+- a combination of specific birth or migration matrix equation entries e.g. `logrates = 'F(d1,d2) G(d3,d4)'`.
+- a combination of F or G with individual matrix equation entries  `logrates = 'F G(d3,d4)'`.
+
+For example, the logger defined by:
 
 ````
 <logger id = "popModelLogger" fileName="model.traj" logEvery="100">
   <log id="trajectoryLogger" spec="TrajectoryLogger" popModel="@sirmodel"
-       pointFrequency="1" logrates = "all"></log>
+       pointFrequency="1" logrates = "G(I1,I2)"></log>
 </logger>
 ````
 
-will log population sizes and rates defined by all popmodelODE matrix equations for all time points in the trajectory.
-- `logrates = 'F'`
-- `logrates = 'G'`
+will log all deme and non-deme population sizes, and the migration rate from I1 to I2, as specified by the corresponding migration equation in PopModelODE object `seirmodel`. Other combinations include:
+
 
 ## STreeRootLogger
 
