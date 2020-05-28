@@ -19,7 +19,8 @@ It is important to take into consideration the following:
 ## Population Structure
 
 Population structure is introduced by mapping tip nodes, or the taxa IDs used to tag them, to deme names.
-This can be done by explicitly mapping taxa IDs to deme names via a Type Trait, or by annotating with deme information the corresponding tree taxa ids (taxon set) associated to the tree node tips.
+This can be done by explicitly mapping taxa IDs to deme names via a Type Trait, or by annotating with deme information the corresponding tree taxa ids (taxon set) associated to the tree node tips. Both options are explained below.
+
 
 Deme names must correspond to demes defined in the population model used as input. Invalid deme names will raise an Exception and stop the program.
 
@@ -34,11 +35,11 @@ A type Trait maps taxa IDs to deme names. PhyDyn will use a Type trait if:
 * the tree used by the likelihood object  contains a Type trait.
 
 
-A type trait must have the value of its `name` argument set to `Types` or `Type`, and must be defined for the  <b>same taxon set </b> used by the tree used in the analysis.
+A Type trait must have the value of its `name` argument set to `Types` or `Type`, and must be defined for the  <b>same taxon set </b> used by the tree used in the analysis.
 
 ### Extracting population structure from Taxa IDs (`splitSymbol` and `splitIndex`).
 
-If no type trait is provided, PhyDyn extracts annotated deme information from taxa by splitting taxa IDs using the character `splitSymbol` and accessing the deme name with `splitIndex`. A `splitIndex' value of 1 corresponds to the left-most substring of the splitted taxa ID whereas -1 corresponds to the last splitted substring. For example, given the following taxa ID
+If no type trait is provided, PhyDyn extracts annotated deme information from taxa by splitting taxa IDs using the character `splitSymbol` and accessing the deme name with `splitIndex`. A `splitIndex` value of 1 corresponds to the left-most substring of the splitted taxa ID whereas -1 corresponds to the last splitted substring. For example, given the following taxa ID
 
 ````xml
   "EBOV|G4973.1|KR105286|SLE|x|I|2014-08-12"  
