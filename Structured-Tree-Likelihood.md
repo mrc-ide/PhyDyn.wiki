@@ -18,19 +18,23 @@ It is important to take into consideration the following:
 
 ## Population Structure
 
-Population structure is introduced by mapping tip nodes (annotated with Taxa IDs) to deme names.
+Population structure is introduced by mapping tip nodes, or the taxa IDs used to tag them, to deme names.
 This can be done by explicitly mapping taxa IDs to deme names via a Type Trait, or by annotating with deme information the corresponding tree taxa ids (taxon set) associated to the tree node tips.
 
 Deme names must correspond to demes defined in the population model used as input. Invalid deme names will raise an Exception and stop the program.
 
-<b> Note: </b> The use of the `useStateName` flag has been deprecated. PhyDyn will always look for deme names in type traits or taxa IDs - deme indices are no longer considered. PhyDyn will ignore the value of `useStateName`.
+<b> Note: </b> The use of the `useStateName` flag has been deprecated. PhyDyn will always look for deme names in type traits or taxa IDs - deme indices are no longer considered. PhyDyn will allow the use of `useStateName` but will ignore its value.
 
 
 ### Type trait (`typeTrait` argument)
 
-Deme information can also be introduced by adding a type trait, that is, a separate trait defined for the <b>same taxon set </b> mapping taxa to deme information (names). This is done by
-* including a `typeTrait` parameter including or referencing the Type Trait object.
-* adding the Type trait to the corresponding tree. A type trait must be 
+A type Trait maps taxa IDs to deme names. PhyDyn will use a Type trait if:
+
+* the `typeTrait` argument is set, referencing to or including a Type Trait object, or (in this order)
+* the tree used by the likelihood object  contains a Type trait.
+
+
+A type trait must have the value of its `name` argument set to `Types` or `Type`, and must be defined for the  <b>same taxon set </b> used by the tree used in the analysis.
 
 ### Extracting population structure from Taxa IDs (`splitSymbol` and `splitIndex`).
 
@@ -46,7 +50,7 @@ and `splitSymbol = '|'`, the strings corresponding to `splitIndex` values 1,2,-2
 ````xml
   "EBOV|G4973.1|KR105286|SLE|x|2014-08-12_I"
 ````  
-will be associated to deme `I`. Most examples presented in this Wiki follow the approach.
+will be associated to deme `I`. Most examples presented in this Wiki follow this approach.
 
 ## Tree Dating
 
