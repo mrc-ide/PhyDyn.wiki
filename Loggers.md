@@ -10,8 +10,8 @@ The `TrajectoryLogger` records the population sizes of deme and non-demes along 
 - `pointFrequency`: frequency of between timepoints points from trajectory timeseries to log. 
 - `logrates`: Indicates  birth and migration rates (matrix equation entries) to log.<br>
 Syntax:<br>
-`<logrates>` ::= `<rate>`+ | `F` | `G` | `all` <br>
-`<rate>` ::=  `F(<deme> , <deme>)` | `G(<deme>, <deme>)` | `F` | `G` <br>
+`<logrates>` ::= (`<matrix-rate>` | `F` | `G`)+ | `all` <br>
+`<matrix-rate>` ::=  `F(<deme> , <deme>)` | `G(<deme>, <deme>)` | `F` | `G` <br>
 where `<rate>`+ denotes a space-separated sequenceof `<rate>`s.
 
 
