@@ -1,10 +1,17 @@
 # Loggers
 
-PhyDyn is equipped with two type of loggers, `TrajectoryLogger` and `STreeRootLogger`.
+PhyDyn is equipped with two types of loggers, `TrajectoryLogger` and `STreeRootLogger`.
 
 ## TrajectoryLogger
 
-The `TrajectoryLogger` records the population sizes of deme and non-demes along the population trajectories generated during an MCMC run. The number of points recorded per trajectory depends on the value of the `pointFrequency` parameter, and the number of points used to approximate the trajectory the PopModelODE solver. For example, the logger defined by:
+The `TrajectoryLogger` records the population sizes of deme and non-demes along the population trajectories generated during an MCMC run, as well as birth and migration rates (optional). In addition to the `fileName` and `logEvery` standard `Logger` arguments, the `TrajectoryLogger` uses the following:  
+
+- `popModel`
+- `pointFrequency`
+- `logrates`
+
+
+The number of points recorded per trajectory depends on the value of the `pointFrequency` parameter, and the number of points used to approximate the trajectory the PopModelODE solver. For example, the logger defined by:
 
 ````
 <logger id = "popModelLogger" fileName="model.traj" logEvery="100">
