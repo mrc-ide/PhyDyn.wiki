@@ -35,7 +35,7 @@ PhyDyn extracts annotated deme information from taxa by splitting taxa IDs using
   "EBOV|G4973.1|KR105286|SLE|x|I|2014-08-12"  
 ````
 
-value "EBOV".
+and `splitSymbol = '_'`, the strings corresponding to 
 
 
 ## Tree Dating
