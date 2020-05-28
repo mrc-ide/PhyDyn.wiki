@@ -6,8 +6,8 @@ PhyDyn is equipped with two types of loggers, `TrajectoryLogger` and `STreeRootL
 
 The `TrajectoryLogger` records the population sizes of deme and non-demes along the population trajectories generated during an MCMC run, as well as birth and migration rates (optional). In addition to the `fileName` and `logEvery` standard `Logger` arguments, the `TrajectoryLogger` uses the following:  
 
-- `popModel`(BEAST object): reference to the PhyDyn population model BEAST object (trajectory) to log.
-- `pointFrequency` (integer): frequency of between timepoints points from trajectory timeseries to log. 
+- `popModel`(BEAST object): reference to the PhyDyn population model BEAST object  to log.
+- `pointFrequency` (integer, default=1): frequency between points in time series to be logged. The logger will always log points 0, f, 2f, 3f, ..., last, where point 0 corresponds to t0, the trajectory's starting time,  last corresponds to t1, and f to `pointFrequence`.
 - `logrates` (string): Indicates  birth and migration rates (matrix equation entries) to log.<br>
 Syntax:<br>
 `<logrates>` ::= (`<matrix-rate>` | `F` | `G`)+ | `all` <br>
@@ -23,7 +23,7 @@ The number of points recorded per trajectory depends on the value of the `pointF
 </logger>
 ````
 
-will log <b>every</b> point in the trajectory - since the point frequency is one -  into file `model.traj`. A pointFrequency of 10, for example, would log points 0,9,19,29,..., plus the last-point. The logger produces a tab-separated table where each row corresponds to a time-point, which can be plotted by running the [plot_trajectory.R](https://github.com/mrc-ide/PhyDyn/blob/master/R/plot_trajectory.R) script.
+will log <b>every</b> point of the trajectory - since the point frequency is one -  into file `model.traj`. A pointFrequency of 10 combined with a popModel trajectory computed with 200 integration steps will log points 0,9,19,29,...,199 and 200, the last-point. The logger produces a tab-separated table where each row corresponds to a time-point, which can be plotted by running the [plot_trajectory.R](https://github.com/mrc-ide/PhyDyn/blob/master/R/plot_trajectory.R) script.
 
 ## STreeRootLogger
 
