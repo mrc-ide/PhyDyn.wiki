@@ -37,7 +37,7 @@ PhyDyn extracts annotated deme information from taxa by splitting taxa IDs using
 
 and `splitSymbol = '|'`, the strings corresponding to `splitIndex` values 1,2,-2 and -1 are "EBOV", "G4973.1", "I" and "2014-08-12", respectively.
 
-<b> Default</b>:
+<b> Default</b>: The default PhyDyn behaviour corresponds to `splitSymbol= '_'`
 
 ## Tree Dating
 
