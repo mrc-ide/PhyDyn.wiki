@@ -27,6 +27,9 @@ Deme names must correspond to demes defined in the population model used as inpu
 
 Deme information can also be introduced by adding a type trait, that is, a separate trait defined for the same taxon set mapping taxa to deme information: deme names or indices, depending on the value of the `useStateName` flag. This is done by including a `typeTrait` parameter.
 
+### Extracting population structure from Taxa IDs (`splitSymbol` and `splitIndex`).
+
+PhyDyn extracts annotated deme information from taxa by splitting taxa IDs using the character `splitSymbol` and accessing the deme name with `splitIndex`. A `splitIndex' value of 1 corresponds to the left-most substring of the splitted taxa ID whereas -1 corresponds to the last splitted substring. For example, given the following taxa ID
 
 
 
