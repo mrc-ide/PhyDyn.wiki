@@ -6,7 +6,7 @@ PhyDyn is equipped with two types of loggers, `TrajectoryLogger` and `STreeRootL
 
 The `TrajectoryLogger` records the population sizes of deme and non-demes along the population trajectories generated during an MCMC run, as well as birth and migration rates (optional). In addition to the `fileName` and `logEvery` standard `Logger` arguments, the `TrajectoryLogger` uses the following:  
 
-- `popModel`(BEAST object): reference to the PhyDyn population model BEAST object  to log.
+- `popModelODE`(BEAST object): reference to the PhyDyn population model BEAST object  to log.
 - `pointFrequency` (integer, default=1): frequency between points in time series to be logged. <br>
 Given a trajectory with n points [1,..,n], where point 1 corresponds to inital time t0 and point n to end time t1, the logger will log population (and rate) values for points [1,f+1,2f+1,....,n], where f denotes `pointFrequency`.
 - `logrates` (string, default=''): Indicates  birth and migration rates (matrix equation entries) to log.<br>
@@ -33,10 +33,13 @@ The logger defined by:
 ````
 <logger id = "popModelLogger" fileName="model.traj" logEvery="100">
   <log id="trajectoryLogger" spec="TrajectoryLogger" popModel="@sirmodel"
-       pointFrequency="1" ></log>
+       pointFrequency="1" logrates = "all"></log>
 </logger>
 ````
 
+will log population sizes and rates defined by all popmodelODE matrix equations for all time points in the trajectory.
+- `logrates = 'F'`
+- `logrates = 'G'`
 
 ## STreeRootLogger
 
