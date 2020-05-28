@@ -33,7 +33,7 @@ We use the `logrates` argument to specify the birth and migration rates we want 
 - `logrates = 'G'` to log all migration rates.<br>
 we can also use
 - a combination of specific birth or migration matrix equation entries e.g. `logrates = 'F(d1,d2) G(d3,d4)'`.
-- a combination of F or G with individual matrix equation entries  `logrates = 'F G(d3,d4)'`.
+- a combination of F or G with individual matrix equation entries e.g. `logrates = 'F G(d3,d4)'`.
 
 For example, the logger defined by:
 
