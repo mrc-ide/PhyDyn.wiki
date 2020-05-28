@@ -194,20 +194,20 @@ The following completes the example above:
 
 ````xml
 <rates spec="ModelParameters" id='rates'>       
- <param spec='ParamValue' names='beta1' values='0.001’></param>
- <param spec='ParamValue' names='beta2' values='0.0001’></param>
- <param spec='ParamValue' names='gamma1'  values='@migRate'></param>
- <param spec='ParamValue' names='gamma2'  values=‘0.1111'></param>
+ <param spec='ParamValue' pname='beta1' pvalue='0.001’></param>
+ <param spec='ParamValue' pname='beta2' pvalue='0.0001’></param>
+ <param spec='ParamValue' pname='gamma1'  pvalue='@migRate'></param>
+ <param spec='ParamValue' pname='gamma2'  pvalue=‘0.1111'></param>
 </rates>
-<pop spec='TrajectoryParameters' id=“initialValues"  method="classicrk" integrationSteps="1001" 
+<pop spec='TrajectoryParameters' id=“initialPvalue"  method="classicrk" integrationSteps="1001" 
       rTol="0.01" aTol="1.0e-4" order="3" t0="-0.1">
- <initialValue spec="ParamValue" names='I1'  values='@initI1' />        
- <initialValue spec="ParamValue" names='I2' values=‘1'/>
- <initialValue spec="ParamValue" names='S' values=‘999.0'/>
+ <initialValue spec="ParamValue" pname='I1'  pvalue='@initI1' />        
+ <initialValue spec="ParamValue" pname='I2' pvalue=‘1'/>
+ <initialValue spec="ParamValue" pname='S' pvalue=‘999.0'/>
 </pop>
 ````
 ​
-The implementation makes it possible to sample on both population initial values (in this example, I1 via initI1) and  model parameters (gamma1 via migrate).
+The implementation makes it possible to sample on both population initial values (in this example, I1 via `initI1`) and  model parameters (gamma1 via `migRate`).
 
 
 
