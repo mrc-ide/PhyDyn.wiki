@@ -12,7 +12,7 @@ Given a trajectory with n points [1,..,n], where point 1 corresponds to inital t
 - `logrates` (string, default=''): Indicates  birth and migration rates (matrix equation entries) to log.<br>
 Syntax:<br>
 `<logrates>` ::= `<matrix-rate>*` | `all` <br>
-`<matrix-rate>` ::=  `F(<deme> , <deme>)` | `G(<deme>, <deme>)` | F | G <br>
+`<matrix-rate>` ::=  `F(<deme> , <deme>)` | `G(<deme>, <deme>)` | `F` | `G` <br>
 
 
 The number of points recorded per trajectory depends on the value of the `pointFrequency` parameter, and the number of points used to approximate the trajectory the PopModelODE solver; the latter is specified by the `integrationSteps` argument in `TrajectoryParameters`. For example, the logger defined by:
