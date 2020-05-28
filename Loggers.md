@@ -30,8 +30,8 @@ will log <b>every</b> point of the trajectory - since the point frequency is one
 We use the `logrates` argument to specify the birth and migration rates we want to log. We write:
 - `logrates = 'all'` to log all birth and migration rates.
 - `logrates = 'F'` to log all birth rates.
-- `logrates = 'G'` to log all migration rates.
-or use
+- `logrates = 'G'` to log all migration rates.<br>
+we can also use
 - a combination of specific birth or migration matrix equation entries e.g. `logrates = 'F(d1,d2) G(d3,d4)'`.
 - a combination of F or G with individual matrix equation entries  `logrates = 'F G(d3,d4)'`.
 
