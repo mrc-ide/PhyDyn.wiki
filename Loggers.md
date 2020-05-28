@@ -23,7 +23,7 @@ The number of points recorded per trajectory depends on the value of the `pointF
 </logger>
 ````
 
-will log <b>every<b> point in the trajectory - since the point frequency is one -  into file `model.traj`. A pointFrequency of 10, for example, would log points 0,9,19,29,..., plus the last-point. The logger produces a tab-separated table where each row corresponds to a time-point, which can be plotted by running the [plot_trajectory.R](https://github.com/mrc-ide/PhyDyn/blob/master/R/plot_trajectory.R) script.
+will log <b>every</b> point in the trajectory - since the point frequency is one -  into file `model.traj`. A pointFrequency of 10, for example, would log points 0,9,19,29,..., plus the last-point. The logger produces a tab-separated table where each row corresponds to a time-point, which can be plotted by running the [plot_trajectory.R](https://github.com/mrc-ide/PhyDyn/blob/master/R/plot_trajectory.R) script.
 
 ## STreeRootLogger
 
