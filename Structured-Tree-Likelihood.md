@@ -31,6 +31,11 @@ Deme information can also be introduced by adding a type trait, that is, a separ
 
 PhyDyn extracts annotated deme information from taxa by splitting taxa IDs using the character `splitSymbol` and accessing the deme name with `splitIndex`. A `splitIndex' value of 1 corresponds to the left-most substring of the splitted taxa ID whereas -1 corresponds to the last splitted substring. For example, given the following taxa ID
 
+````xml
+  "EBOV|G4973.1|KR105286|SLE|x|I|2014-08-12"  
+````
+
+
 
 
 ## Tree Dating
