@@ -14,7 +14,7 @@
 
 ---
 
-PhyDyn Utilities
+phydynutils:  [PhyDyn Utilities](PhyDyn-Utilities)
 
 ---
 
