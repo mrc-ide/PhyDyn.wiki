@@ -15,20 +15,20 @@ pdutils is work in progress. Available functionality is listed below.
 
 ### Translation of PhyDyn population models to R models.
 
-`phydynutils` can be used to extract a PopModelODE object from a PhyDyn analysis file and generate the correspoing phydynR or Odin R model file.
+`phydynutils` can be used to extract a PopModelODE object from a PhyDyn analysis file and generate the corresponding phydynR or Odin R model file. The following commands are available:
 
 * `<command> ::= generate-phydynr` <br>
-Generates a phydynR from a xml file containing the PhyDyn analysis.
+Generates a phydynR popmodel file from a xml containing the PhyDyn analysis.
 
 ```
 > java -jar generate-phydynr <xml-file> <phydynr-file>
 ```
 
 * `<command> ::= generate-odin` <br>
-Generates a odin R file from a xml file containing the PhyDyn analysis.
+Generates a odin R file from a xml  containing the PhyDyn analysis.
 
 ```
-> java -jar generate-phydynr <xml-file> <phydynr-file>
+> java -jar generate-phydynr <xml-file> <odin-file>
 ```
 
 
