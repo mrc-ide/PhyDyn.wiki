@@ -4,7 +4,7 @@ pdutils is a set of utility programs designed to help users with the creation of
 pdutils is provided as a jar file available from the /jars directory in the PhyDyn [repository](https://github.com/mrc-ide/PhyDyn).
 
 
-PhyDyn utilities can be accessed by running the jar file with suitable arguments:
+PhyDyn utilities can be accessed by running the jar file followed by a command name and suitable arguments:
 ```
 > java -jar <pdutils-jar> <pdu-command> <pdu-arguments>
 ```
@@ -19,15 +19,15 @@ pdutils is work in progress. Available functionality is listed below.
 
 The following commands are available:
 
-* `<command> ::= generate_phydynr` <br>
-Generates a phydynR popmodel file from a xml containing the PhyDyn analysis.
+* `<pdu-command> ::= generate_phydynr` <br>
+Generates a phydynR popmodel file from an xml containing the PhyDyn analysis.
 
 ```
 > java -jar <pdutils-jar> generate_phydynr <xml-file> <phydynr-file>
 ```
 
-* `<command> ::= generate_odin` <br>
-Generates a odin R file from a xml  containing the PhyDyn analysis.
+* `<-pducommand> ::= generate_odin` <br>
+Generates a odin R file from an xml containing the PhyDyn analysis.
 
 ```
 > java -jar generate_odin <xml-file> <odin-file>
