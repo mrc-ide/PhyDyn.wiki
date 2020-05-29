@@ -6,7 +6,7 @@ pdutils is provided as a jar file available from the /jars directory in the PhyD
 
 PhyDyn utilities can be accessed by running the jar file with suitable arguments:
 ```
-> java -jar phydynutils<version>.jar <pdu-arguments>
+> java -jar <pdutils-jar> <pdu-command> <pdu-arguments>
 ```
 
 pdutils is work in progress. The following functionality is available.
@@ -17,7 +17,19 @@ pdutils is work in progress. The following functionality is available.
 
 `phydynutils` can be used to extract a PopModelODE object from a PhyDyn analysis file and generate the correspoing phydynR or Odin R model file.
 
+* `<command> ::= generate-phydynr` <br>
+Generates a phydynR from a xml file containing the PhyDyn analysis.
 
-`<pdu-arguments>`  ::=  `generate-command`  `<xml-file>` `<output-r-file>` <br>
-`<generate-command>` ::= `generate_phydynr` |  `generate_odin`
+```
+> java -jar generate-phydynr <xml-file> <phydynr-file>
+```
+
+* `<command> ::= generate-odin` <br>
+Generates a odin R file from a xml file containing the PhyDyn analysis.
+
+```
+> java -jar generate-phydynr <xml-file> <phydynr-file>
+```
+
+
 
