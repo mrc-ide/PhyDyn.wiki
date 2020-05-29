@@ -9,7 +9,7 @@ PhyDyn utilities can be accessed by running the jar file with suitable arguments
 > java -jar <pdutils-jar> <pdu-command> <pdu-arguments>
 ```
 
-pdutils is work in progress. The following functionality is available.
+pdutils is work in progress. Available functionality is listed below.
 
 ## Code Generation Tools
 
