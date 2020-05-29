@@ -22,13 +22,15 @@ The following commands are available:
 * `<pdu-command> ::= generate_phydynr` <br>
 Generates a phydynR popmodel file from an xml containing the PhyDyn analysis.
 
+Usage: <br>
 ```
 > java -jar <pdutils-jar> generate_phydynr <xml-file> <phydynr-file>
 ```
 
-* `<-pducommand> ::= generate_odin` <br>
+* `<pdu-command> ::= generate_odin` <br>
 Generates a odin R file from an xml containing the PhyDyn analysis.
 
+Usage:<br>
 ```
 > java -jar generate_odin <xml-file> <odin-file>
 ```
