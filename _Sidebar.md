@@ -8,6 +8,8 @@
 
 [Structured Tree Likelihood](Structured-Tree-Likelihood)
 
+[Covariate Likelihood](Covariate-Likelihood)
+
 [Loggers](Loggers)
 
 [Tutorials](Tutorials)

@@ -3,7 +3,7 @@
 The STreeLikelihoodODE class calculates the log-likelihood of a genealogy given a population model. The STreeLikelihoodODE component takes as input a structured tree set of intervals and an instantiation of a PopModelODE. A typical STreeLikelihoodODE entry looks like this:
 ````xml
 <distribution spec='STreeLikelihoodODE' id = 'stlikelihood'
-      useStateName='true' popmodel='@sirmodel'             	 
+      popmodel='@sirmodel'             	 
       equations='PL' method='classicrk' stepSize='0.01'>                
       <treeIntervals spec="STreeIntervals" tree='@tree'> </treeIntervals>                
 </distribution>
