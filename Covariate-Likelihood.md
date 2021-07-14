@@ -30,7 +30,7 @@ The Covariate Likelihood is usually used as a prior and in conjunction with PhyD
  The model above uses two compartments for infected demes, *Ih* and *Ih*, migrating from compartment *E*. The model  also defines  a non-deme variable *infections* that keeps track of the accumulated number of infections in time, which can be used to calculate prevalence. 
  
 
- Let's assume that we have seroprevalence information for two dates, 2020.412 and 2020.6, with confidence intervals that correspond to a standard deviation of 0.5, and that the total population size is 1500000. The covariate likelihood component that calculates the log-likelihood of the prevalence computed from the trajectories of the population model referenced by ID *seirmodel*, given the two data points, is:
+ Let's assume that we have seroprevalence information (percentage) for two dates, 2020.412 and 2020.6, with confidence intervals that correspond to a standard deviation of 0.5, and that the total population size is 1500000. The covariate likelihood component that calculates the log-likelihood of the prevalence computed from the trajectories of the population model referenced by ID *seirmodel*, given the two data points, is:
 
 ````xml
 <distribution id="seir.seroprevalencelh.t" spec="phydyn.covariate.CovariateLikelihood" 
